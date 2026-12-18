@@ -1,0 +1,30 @@
+Quantum India Engineering
+(Steam Engineering & Process Automation)
+E-901 Proview Laboni, Crossing Republik, Ghaziabad, Ghaziabad, Uttar Pradesh, 201016
+Mob: +91 7388807828
+Email: quantumindia.eng@gmail.com
+
+Application information worksheet
+
+Company and project
+Contact name:
+Company:
+Project or plant:
+Location:
+
+Operating requirements
+Process medium:
+Nominal size:
+Normal operating pressure:
+Normal operating temperature:
+Flow range:
+Required valve or equipment function:
+
+Additional information
+Material requirements:
+Connection and standards:
+Actuation or instrumentation:
+Known operating issues:
+Requested documents:
+
+This original starter worksheet does not replace a project specification or engineering review.

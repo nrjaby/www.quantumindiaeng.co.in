@@ -1,0 +1,32 @@
+Locally stored product imagery
+
+These illustrative stock photographs were downloaded from Pexels and are not manufacturer-specific product images. Review the current Pexels license before redistribution:
+https://www.pexels.com/license/
+
+- industrial-machine-valves.jpg
+  Photographer: Clickerhappy
+  https://www.pexels.com/photo/gray-gold-and-red-industrial-machine-675987/
+- industrial-valves.jpg
+  Photographer: Arshani Staan
+  https://www.pexels.com/photo/large-metal-pipes-for-industrial-machinery-5711732/
+- industrial-pumps.jpg
+  Photographer: Mumtaz Niazi
+  https://www.pexels.com/photo/industrial-pumps-at-dubai-power-plant-35645884/
+- pressure-gauges.jpg
+  Photographer: The Shutter Vision
+  https://www.pexels.com/photo/black-gauges-of-a-machine-10290630/
+- shutoff-valve.jpg
+  Photographer: Alexas Fotos
+  https://www.pexels.com/photo/close-up-photo-of-a-yellow-shut-off-valve-7616004/
+
+User-provided product illustrations
+
+- actuated-control-valves.jpg
+- globe-valve-cutaway.jpg
+- strainer-cutaway.jpg
+- safety-valve-cutaway.jpg
+- pneumatic-control-valve-cutaway.jpg
+- actuated-control-valve-cutaway.jpg
+- steam-trap-cutaway.jpg
+- y-strainer-cutaway.jpg
+  Source: images supplied in the project conversation.

@@ -1,0 +1,25 @@
+Quantum India Engineering
+(Steam Engineering & Process Automation)
+E-901 Proview Laboni, Crossing Republik, Ghaziabad, Ghaziabad, Uttar Pradesh, 201016
+Mob: +91 7388807828
+Email: quantumindia.eng@gmail.com
+
+Valve selection checklist
+
+Use this original checklist to prepare an application discussion.
+
+PROCESS INFORMATION
+- Process medium and any relevant properties
+- Normal, minimum, and maximum flow
+- Operating and design pressure
+- Operating and design temperature
+- Required control or isolation duty
+
+EQUIPMENT INFORMATION
+- Nominal size and connection standard
+- Body, trim, and seat material requirements
+- Actuation and available utilities
+- Applicable codes, standards, or project specifications
+- Installation space and maintenance access
+
+This checklist is a starting point only. Final product selection requires review of the complete application and approved project specifications.
