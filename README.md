@@ -24,6 +24,14 @@ npm run build
 npm audit
 ```
 
+## Deployment
+
+The `Deploy to GitHub Pages` workflow builds the app as a static site and deploys
+it on pushes to `main` or when run manually from the Actions tab. In the
+repository settings, set **Pages → Build and deployment → Source** to **GitHub
+Actions**. The workflow accounts for GitHub Pages project-site paths
+automatically.
+
 Homepage content is in `src/data/home.ts`. Public image directories are ready under `public/images/`; the initial homepage uses Unsplash-hosted image URLs.
 
 ## Routes
