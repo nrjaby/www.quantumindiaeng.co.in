@@ -1,22 +1,24 @@
 # Quantum India Engineering
 
-Industrial engineering and flow solutions website built with Next.js App Router, React, TypeScript, Tailwind CSS, and Lucide React.
+Industrial engineering and flow-solutions website built with Next.js App Router,
+React, TypeScript, Tailwind CSS, and Lucide React. The app is configured for
+static export to GitHub Pages.
 
 ## Requirements
 
 - Node.js 22.24.0 (see `.nvmrc`)
 - npm 10 or later
 
-## Getting started
+## Development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Checks
+## Validation
 
 ```bash
 npm run typecheck
@@ -24,31 +26,29 @@ npm run build
 npm audit
 ```
 
+The production build writes the static site to `out/`.
+
 ## Deployment
 
-The `Deploy to GitHub Pages` workflow builds the app as a static site and deploys
-it on pushes to `master` or when run manually from the Actions tab. In the
-repository settings, set **Pages → Build and deployment → Source** to **GitHub
-Actions**. The workflow accounts for GitHub Pages project-site paths
-automatically.
+The `Deploy to GitHub Pages` workflow runs on pushes to `master` and can also be
+started manually from the Actions tab. Before the first deployment, set
+**Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
 
-Homepage content is in `src/data/home.ts`. Public image directories are ready under `public/images/`; the initial homepage uses Unsplash-hosted image URLs.
+## Project structure
 
-## Routes
+- `src/app/` — routes and page metadata
+- `src/components/` — shared layout and page components
+- `src/data/` — site, product, industry, and article content
+- `public/images/` — local brand and product images
+- `public/downloads/` — downloadable reference files
 
-- `/` — Home
-- `/about` — About Us
-- `/products` — Products
-- `/products/categories` — Product Categories
-- `/industries` — Industries
-- `/services` — Services
-- `/brands` — Brands & Partners
-- `/downloads` — Downloads
-- `/blog` — Blog
-- `/contact` — Contact Us
+Routes include Home, About, Products, Industries, Services, Brands, Downloads,
+Blog, Assembly, and Contact.
 
-The contact form opens a prefilled message in the visitor's default email app. Replace the sample contact details and connect a server-side form delivery service before production.
+## Notes
 
-## Scope
-
-The initial app uses local TypeScript data only. It has no database, admin dashboard, authentication, or checkout.
+- The contact form opens a prefilled message in the visitor's email app; it
+  does not submit to a server.
+- Product imagery is illustrative, not manufacturer-specific. See
+  `public/images/products/ASSET_SOURCES.txt` for image sources.
+- Some homepage imagery is loaded from Unsplash.
