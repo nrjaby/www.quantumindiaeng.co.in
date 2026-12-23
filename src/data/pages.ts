@@ -3,45 +3,38 @@ import { withPublicBasePath } from "@/lib/public-path";
 export const services = [
   {
     number: "01",
-    id: "system-audit",
-    title: "System performance review",
+    id: "product-selection",
+    title: "Product selection assistance",
     description:
-      "Review operating conditions, equipment behavior and maintenance concerns with an application-focused assessment.",
+      "Review available catalogue options against the stated application and technical requirements.",
   },
   {
     number: "02",
-    id: "energy-efficiency",
-    title: "Energy efficiency assessment",
+    id: "application-guidance",
+    title: "Industrial application guidance",
     description:
-      "Identify practical opportunities to reduce losses and improve performance across process utility systems.",
+      "Discuss operating conditions and equipment duty to help frame product enquiries and selection requirements.",
   },
   {
     number: "03",
-    id: "product-selection",
-    title: "Product selection and sizing",
+    id: "technical-coordination",
+    title: "Technical coordination",
     description:
-      "Compare valve, pump, actuator and instrumentation options against the application's technical requirements.",
+      "Coordinate technical information and product requirements through the enquiry process.",
   },
   {
     number: "04",
-    id: "condensate-recovery",
-    title: "Steam and condensate review",
+    id: "product-supply",
+    title: "Product supply support",
     description:
-      "Review condensate removal, trap performance and recovery opportunities to support reliable steam operation.",
+      "Coordinate product enquiries and supply requirements; confirm specific products and terms for each enquiry.",
   },
   {
     number: "05",
-    id: "project-coordination",
-    title: "Project coordination",
+    id: "documentation-assistance",
+    title: "Documentation assistance",
     description:
-      "Keep specifications, documentation and supply schedules aligned from enquiry through delivery.",
-  },
-  {
-    number: "06",
-    id: "reliability",
-    title: "Reliability support",
-    description:
-      "Get responsive product guidance and service coordination throughout the equipment lifecycle.",
+      "Help identify available product references and documentation for a specific model or project.",
   },
 ];
 

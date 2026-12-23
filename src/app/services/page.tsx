@@ -5,60 +5,65 @@ import {
   ArrowRight,
   ClipboardCheck,
   Cog,
+  FileText,
   Gauge,
-  Headset,
-  Ruler,
 } from "lucide-react";
-import { PageHero } from "@/components/common/page-hero";
+import { LightPageHero } from "@/components/common/page-hero";
+import { homeContent } from "@/data/home";
 import { services } from "@/data/pages";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Application reviews, product selection and project support for industrial flow systems.",
+    "Product selection assistance, application guidance, technical coordination, product supply and documentation support.",
 };
 
-const serviceIcons = [Activity, Gauge, Ruler, Cog, ClipboardCheck, Headset];
+const serviceIcons = [Gauge, Activity, Cog, ArrowRight, FileText];
 
 export default function ServicesPage() {
   return (
     <main>
-      <PageHero
+      <LightPageHero
         eyebrow="Engineering services"
-        title="Practical support from review to operation."
-        description="Use engineering guidance to assess system performance, select equipment and coordinate project requirements."
-        image="https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=2000&q=85"
-        imageAlt="Industrial process facility"
+        title="Practical guidance for product enquiries."
+        description="Our support focuses on product selection, industrial application requirements, technical coordination, product supply and available documentation."
+        image={homeContent.expertiseImage}
+        imageAlt="Industrial equipment in a process environment"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
       />
 
-      <section className="page-gutter py-14 sm:py-20">
+      <section className="page-gutter py-12 sm:py-16">
         <div className="mx-auto max-w-[1440px]">
-          <div className="mb-8 max-w-2xl">
+          <div className="mb-7 max-w-2xl">
             <span className="eyebrow">Service capabilities</span>
             <h2 className="section-title mt-4 text-navy-950">
-              Focused on reliable process operation.
+              Support shaped around the information you provide.
             </h2>
             <p className="mt-4 text-sm leading-7 text-steel-700">
-              Services are scoped around each application. Final recommendations
-              depend on site information and engineering review.
+              Recommendations and supply details depend on the application,
+              product specification and enquiry.
             </p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service, index) => {
               const Icon = serviceIcons[index];
 
               return (
-                <article
+                <li
                   key={service.id}
                   id={service.id}
-                  className="scroll-mt-24 min-h-[230px] border border-steel-200 bg-white p-5 sm:p-6"
+                  className="scroll-mt-24 min-h-[210px] border border-steel-200 bg-white p-5 sm:p-6"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-orange-600">
                       {service.number}
                     </span>
-                    <Icon size={20} className="text-navy-950" aria-hidden="true" />
+                    <Icon
+                      size={20}
+                      className="text-navy-950"
+                      aria-hidden="true"
+                    />
                   </div>
                   <h3 className="mt-5 text-base font-bold text-navy-950">
                     {service.title}
@@ -66,32 +71,46 @@ export default function ServicesPage() {
                   <p className="mt-2 text-sm leading-6 text-steel-700">
                     {service.description}
                   </p>
-                </article>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
       </section>
 
       <section className="bg-paper py-12 sm:py-16">
         <div className="page-gutter mx-auto max-w-[1440px]">
-          <span className="eyebrow">How we work</span>
-          <h2 className="section-title mt-4 text-navy-950">A clear, practical process.</h2>
-          <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              "Understand the application and operating conditions",
-              "Review options against specifications and constraints",
-              "Coordinate product documentation and supply",
-              "Support follow-up questions during operation",
-            ].map((step, index) => (
-              <li key={step} className="flex gap-4 border-t border-steel-300 pt-4">
-                <span className="text-sm font-bold text-orange-600">0{index + 1}</span>
-                <p className="text-sm leading-6 text-steel-700">{step}</p>
-              </li>
-            ))}
-          </ol>
-          <Link href="/contact#enquiry" className="button-primary mt-8">
-            Discuss a service requirement <ArrowRight size={15} aria-hidden="true" />
+          <div className="grid gap-8 border border-steel-200 bg-white p-6 sm:p-8 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
+            <div>
+              <span className="eyebrow">Getting started</span>
+              <h2 className="section-title mt-4 text-navy-950">
+                Bring the operating context.
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-steel-700">
+                Sharing the available process and equipment details helps
+                focus the product discussion.
+              </p>
+            </div>
+            <ol className="grid gap-4 sm:grid-cols-3">
+              {[
+                "Describe the application and operating conditions.",
+                "Share the product or technical requirements.",
+                "Discuss relevant catalogue options and next steps.",
+              ].map((step, index) => (
+                <li
+                  key={step}
+                  className="border-t border-steel-200 pt-4 text-sm leading-6 text-steel-700"
+                >
+                  <span className="mb-2 block text-xs font-bold text-orange-600">
+                    0{index + 1}
+                  </span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <Link href="/contact#enquiry" className="button-primary mt-7">
+            Discuss a requirement <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
       </section>

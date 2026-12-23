@@ -70,3 +70,65 @@ export function PageHero({
     </section>
   );
 }
+
+export function LightPageHero({
+  eyebrow,
+  title,
+  description,
+  image,
+  imageAlt,
+  breadcrumbs,
+}: PageHeroProps) {
+  return (
+    <section className="bg-white">
+      <div className="page-gutter mx-auto max-w-[1440px] pt-7">
+        <nav aria-label="Breadcrumb" className="text-xs text-steel-500">
+          <ol className="flex flex-wrap items-center gap-2">
+            {breadcrumbs.map((item, index) => (
+              <li
+                key={`${item.label}-${index}`}
+                className="flex items-center gap-2"
+              >
+                {index > 0 && (
+                  <ChevronRight size={13} aria-hidden="true" />
+                )}
+                {item.href ? (
+                  <Link
+                    href={item.href}
+                    className="transition-colors hover:text-orange-600"
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <span aria-current="page" className="text-navy-950">
+                    {item.label}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <div className="grid items-center gap-8 py-9 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-14">
+          <div className="max-w-2xl">
+            <span className="eyebrow">{eyebrow}</span>
+            <h1 className="section-title mt-4 text-navy-950">{title}</h1>
+            <p className="mt-4 text-sm leading-7 text-steel-700 sm:text-base">
+              {description}
+            </p>
+          </div>
+          <div className="relative aspect-[1.4] min-h-[200px] overflow-hidden border border-steel-200 bg-paper sm:min-h-[300px]">
+            <Image
+              src={image}
+              alt={imageAlt}
+              fill
+              priority
+              sizes="(max-width: 1023px) 100vw, 48vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

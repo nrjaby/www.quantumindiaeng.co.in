@@ -1,8 +1,7 @@
 import { HeroSection } from "@/components/home/hero-section";
 import { IndustrySection } from "@/components/home/industry-section";
-import { IntroSection } from "@/components/home/intro-section";
 import { ProductSections } from "@/components/home/product-sections";
-import { ResourcesCtaSection } from "@/components/home/resources-cta-section";
+import { EnquiryCtaSection } from "@/components/home/enquiry-cta-section";
 import {
   AdvantageSection,
   PartnerSection,
@@ -13,13 +12,12 @@ export default function HomePage() {
   return (
     <main>
       <HeroSection />
-      <IntroSection />
-      <ProductSections />
-      <IndustrySection />
-      <AdvantageSection />
-      <ServicesSection />
       <PartnerSection />
-      <ResourcesCtaSection />
+      <ProductSections />
+      <AdvantageSection />
+      <IndustrySection />
+      <ServicesSection />
+      <EnquiryCtaSection />
     </main>
   );
 }

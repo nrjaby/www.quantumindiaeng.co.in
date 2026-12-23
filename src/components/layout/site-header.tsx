@@ -4,14 +4,25 @@ import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import type { NavLink } from "@/types/site";
 import { withPublicBasePath } from "@/lib/public-path";
 import {
   desktopNavigation,
+  industryMenuGroups,
   navigation,
   productMenuGroups,
   resourceNavigation,
 } from "@/data/navigation";
+
+type DropdownId = "products" | "industries" | "resources";
+type NavigationGroup = { title: string; links: NavLink[] };
+
+const dropdownGroups: Record<DropdownId, NavigationGroup[]> = {
+  products: productMenuGroups,
+  industries: industryMenuGroups,
+  resources: [{ title: "Resources", links: resourceNavigation }],
+};
 
 function isActiveRoute(pathname: string, href: string) {
   return href === "/"
@@ -21,24 +32,251 @@ function isActiveRoute(pathname: string, href: string) {
 
 function linkClasses(active: boolean) {
   return `header-link whitespace-nowrap text-[0.72rem] font-semibold transition-colors hover:text-orange-600 ${
-    active ? "text-orange-600" : "text-navy-900"
+    active ? "text-orange-600" : "text-navy-950"
   }`;
+}
+
+function DesktopDropdown({
+  id,
+  label,
+  href,
+  active,
+  pathname,
+  groups,
+  open,
+  onOpen,
+  onClose,
+}: {
+  id: DropdownId;
+  label: string;
+  href: string;
+  active: boolean;
+  pathname: string;
+  groups: NavigationGroup[];
+  open: boolean;
+  onOpen: () => void;
+  onClose: () => void;
+}) {
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  return (
+    <div
+      className="relative flex h-full items-center gap-0.5"
+      onMouseEnter={onOpen}
+      onMouseLeave={onClose}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          onClose();
+        }
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          event.preventDefault();
+          onClose();
+          triggerRef.current?.focus();
+        }
+      }}
+    >
+      <Link
+        href={href}
+        aria-current={active ? "page" : undefined}
+        className={linkClasses(active)}
+        onClick={onClose}
+      >
+        {label}
+      </Link>
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-label={`Toggle ${label} navigation`}
+        aria-expanded={open}
+        aria-controls={`desktop-${id}-navigation`}
+        className="flex h-8 w-5 items-center justify-center text-navy-950 transition-colors hover:text-orange-600"
+        onClick={onOpen}
+      >
+        <ChevronDown
+          size={13}
+          className={`transition-transform ${open ? "rotate-180" : ""}`}
+          aria-hidden="true"
+        />
+      </button>
+      <div
+        id={`desktop-${id}-navigation`}
+        aria-hidden={!open}
+        inert={!open}
+        className={`nav-dropdown nav-dropdown--${id} ${open ? "is-open" : ""}`}
+      >
+        <div className="nav-dropdown-grid">
+          {groups.map((group) => (
+            <div key={group.title}>
+              <h2 className="nav-dropdown-heading">{group.title}</h2>
+              {group.links.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  aria-current={isActiveRoute(pathname, link.href) ? "page" : undefined}
+                  className="nav-dropdown-link"
+                  onClick={onClose}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          ))}
+        </div>
+        {id === "products" ? (
+          <Link
+            href="/products"
+            className="flex items-center justify-between border-t border-steel-100 px-6 py-3 text-xs font-bold text-navy-950 hover:text-orange-600"
+            onClick={onClose}
+          >
+            Browse all products <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function MobileDropdown({
+  id,
+  label,
+  href,
+  active,
+  pathname,
+  groups,
+  open,
+  onToggle,
+  onClose,
+  onNavigate,
+}: {
+  id: DropdownId;
+  label: string;
+  href: string;
+  active: boolean;
+  pathname: string;
+  groups: NavigationGroup[];
+  open: boolean;
+  onToggle: () => void;
+  onClose: () => void;
+  onNavigate: () => void;
+}) {
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  return (
+    <div className="mobile-navigation-item">
+      <div className="mobile-navigation-row">
+        <Link
+          href={href}
+          aria-current={active ? "page" : undefined}
+          className={`mobile-navigation-link ${
+            active ? "text-orange-600" : "text-navy-950"
+          }`}
+          onClick={onNavigate}
+        >
+          {label}
+        </Link>
+        <button
+          ref={triggerRef}
+          type="button"
+          aria-label={`Toggle ${label} navigation`}
+          aria-expanded={open}
+          aria-controls={`mobile-${id}-navigation`}
+          className="mobile-navigation-toggle"
+          onClick={onToggle}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && open) {
+              event.preventDefault();
+              event.stopPropagation();
+              onClose();
+              triggerRef.current?.focus();
+            }
+          }}
+        >
+          <ChevronDown
+            size={17}
+            className={`transition-transform ${open ? "rotate-180" : ""}`}
+            aria-hidden="true"
+          />
+        </button>
+      </div>
+      <div
+        id={`mobile-${id}-navigation`}
+        aria-hidden={!open}
+        inert={!open}
+        className={`mobile-navigation-links ${open ? "is-open" : ""}`}
+      >
+        {groups.map((group) => (
+          <div key={group.title} className="mobile-navigation-group">
+            <h3 className="nav-dropdown-heading">{group.title}</h3>
+            {group.links.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                aria-current={isActiveRoute(pathname, link.href) ? "page" : undefined}
+                className="mobile-navigation-sublink"
+                onClick={onNavigate}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        ))}
+        {id === "products" ? (
+          <Link
+            href={navigation[3].href}
+            className="mobile-navigation-sublink font-bold"
+            onClick={onNavigate}
+          >
+            {navigation[3].label}
+          </Link>
+        ) : null}
+      </div>
+    </div>
+  );
 }
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [productsOpen, setProductsOpen] = useState(false);
-  const [resourcesOpen, setResourcesOpen] = useState(false);
+  const [openDesktopDropdown, setOpenDesktopDropdown] =
+    useState<DropdownId | null>(null);
+  const [openMobileDropdown, setOpenMobileDropdown] =
+    useState<DropdownId | null>(null);
   const pathname = usePathname();
-  const productsActive = isActiveRoute(pathname, "/products");
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const resourcesActive = resourceNavigation.some((item) =>
     isActiveRoute(pathname, item.href),
   );
 
   const closeMenu = () => {
     setMenuOpen(false);
-    setProductsOpen(false);
-    setResourcesOpen(false);
+    setOpenMobileDropdown(null);
+    setOpenDesktopDropdown(null);
+  };
+
+  const toggleMobileMenu = () => {
+    setMenuOpen((open) => !open);
+    setOpenMobileDropdown(null);
+  };
+
+  const dropdownId = (label: string): DropdownId | null => {
+    switch (label) {
+      case "Products":
+        return "products";
+      case "Industries":
+        return "industries";
+      case "Resources":
+        return "resources";
+      default:
+        return null;
+    }
+  };
+
+  const dropdownActive = (id: DropdownId) => {
+    if (id === "resources") {
+      return resourcesActive;
+    }
+    return isActiveRoute(pathname, id === "products" ? "/products" : "/industries");
   };
 
   return (
@@ -63,148 +301,56 @@ export function SiteHeader() {
 
         <nav
           aria-label="Main navigation"
-          className="hidden h-full items-center gap-3 xl:flex 2xl:gap-5"
+          className="hidden h-full items-center gap-2 xl:flex 2xl:gap-4"
         >
-          {desktopNavigation.map((item) =>
-            item.label === "Products" ? (
-              <div
-                key={item.href}
-                className="relative flex h-full items-center gap-0.5"
-                onMouseLeave={() => setProductsOpen(false)}
-              >
-                <Link
+          {desktopNavigation.map((item) => {
+            const id = dropdownId(item.label);
+            if (id) {
+              return (
+                <DesktopDropdown
+                  key={item.label}
+                  id={id}
+                  label={item.label}
                   href={item.href}
-                  aria-current={productsActive ? "page" : undefined}
-                  className={linkClasses(productsActive)}
-                  onMouseEnter={() => setProductsOpen(true)}
-                  onClick={() => setProductsOpen(false)}
-                >
-                  {item.label}
-                </Link>
-                <button
-                  type="button"
-                  aria-label="Show product navigation"
-                  aria-expanded={productsOpen}
-                  aria-controls="products-navigation"
-                  className="flex h-8 w-5 items-center justify-center text-navy-900 hover:text-orange-600"
-                  onClick={() => setProductsOpen((open) => !open)}
-                >
-                  <ChevronDown
-                    size={13}
-                    className={`transition-transform ${productsOpen ? "rotate-180" : ""}`}
-                    aria-hidden="true"
-                  />
-                </button>
-                <div
-                  id="products-navigation"
-                  aria-hidden={!productsOpen}
-                  inert={!productsOpen}
-                  className={`nav-dropdown ${productsOpen ? "is-open" : ""}`}
-                >
-                  <div className="nav-dropdown-grid">
-                    {productMenuGroups.map((group) => (
-                      <div key={group.title}>
-                        <h2 className="nav-dropdown-heading">{group.title}</h2>
-                        {group.links.map((link) => (
-                          <Link
-                            key={link.label}
-                            href={link.href}
-                            className="nav-dropdown-link"
-                            onClick={() => setProductsOpen(false)}
-                          >
-                            {link.label}
-                          </Link>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-                  <Link
-                    href="/products"
-                    className="flex items-center justify-between border-t border-steel-100 px-6 py-3 text-xs font-bold text-navy-900 hover:text-orange-600"
-                    onClick={() => setProductsOpen(false)}
-                  >
-                    Browse all products <ArrowUpRight size={15} aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-            ) : item.label === "Resources" ? (
-              <div
-                key={item.href}
-                className="relative flex h-full items-center gap-0.5"
-                onMouseLeave={() => setResourcesOpen(false)}
-              >
-                <Link
-                  href={item.href}
-                  aria-current={resourcesActive ? "page" : undefined}
-                  className={linkClasses(resourcesActive)}
-                  onMouseEnter={() => setResourcesOpen(true)}
-                >
-                  {item.label}
-                </Link>
-                <button
-                  type="button"
-                  aria-label="Show resource navigation"
-                  aria-expanded={resourcesOpen}
-                  aria-controls="resources-navigation"
-                  className="flex h-8 w-5 items-center justify-center text-navy-900 hover:text-orange-600"
-                  onClick={() => setResourcesOpen((open) => !open)}
-                >
-                  <ChevronDown
-                    size={13}
-                    className={`transition-transform ${resourcesOpen ? "rotate-180" : ""}`}
-                    aria-hidden="true"
-                  />
-                </button>
-                <div
-                  id="resources-navigation"
-                  aria-hidden={!resourcesOpen}
-                  inert={!resourcesOpen}
-                  className={`nav-dropdown nav-dropdown--resources ${resourcesOpen ? "is-open" : ""}`}
-                >
-                  <div className="nav-dropdown-grid">
-                    <div>
-                      <h2 className="nav-dropdown-heading">Resources</h2>
-                      {resourceNavigation.map((link) => (
-                        <Link
-                          key={link.href}
-                          href={link.href}
-                          className="nav-dropdown-link"
-                          onClick={() => setResourcesOpen(false)}
-                        >
-                          {link.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ) : (
+                  active={dropdownActive(id)}
+                  pathname={pathname}
+                  groups={dropdownGroups[id]}
+                  open={openDesktopDropdown === id}
+                  onOpen={() => setOpenDesktopDropdown(id)}
+                  onClose={() => setOpenDesktopDropdown(null)}
+                />
+              );
+            }
+
+            return (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActiveRoute(pathname, item.href) ? "page" : undefined}
                 className={linkClasses(isActiveRoute(pathname, item.href))}
+                onFocus={() => setOpenDesktopDropdown(null)}
               >
                 {item.label}
               </Link>
-            ),
-          )}
+            );
+          })}
         </nav>
 
         <Link
           href="/contact#enquiry"
           className="button-primary desktop-quote-link min-h-10 shrink-0 px-4 text-[0.7rem]"
         >
-          Request a Quote <ArrowUpRight size={15} aria-hidden="true" />
+          Enquiry <ArrowUpRight size={15} aria-hidden="true" />
         </Link>
 
         <button
+          ref={mobileMenuButtonRef}
           type="button"
-          className="flex h-10 w-10 shrink-0 items-center justify-center text-navy-900 xl:hidden"
+          className="flex h-10 w-10 shrink-0 items-center justify-center text-navy-950 xl:hidden"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={toggleMobileMenu}
         >
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
@@ -215,39 +361,64 @@ export function SiteHeader() {
         aria-label="Mobile navigation"
         aria-hidden={!menuOpen}
         inert={!menuOpen}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            closeMenu();
+            mobileMenuButtonRef.current?.focus();
+          }
+        }}
         className={`mobile-navigation-panel absolute inset-x-0 top-full border-b border-steel-100 bg-white px-5 pb-5 pt-2 shadow-lg xl:hidden ${
           menuOpen ? "is-open" : ""
         }`}
       >
-        {navigation
-          .filter((item) => item.label !== "Product Categories")
-          .map((item) => (
+        {desktopNavigation.map((item) => {
+          const id = dropdownId(item.label);
+          if (id) {
+            return (
+              <MobileDropdown
+                key={item.label}
+                id={id}
+                label={item.label}
+                href={item.href}
+                active={dropdownActive(id)}
+                pathname={pathname}
+                groups={dropdownGroups[id]}
+                open={openMobileDropdown === id}
+                onToggle={() =>
+                  setOpenMobileDropdown((open) => (open === id ? null : id))
+                }
+                onClose={() => setOpenMobileDropdown(null)}
+                onNavigate={closeMenu}
+              />
+            );
+          }
+
+          return (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActiveRoute(pathname, item.href) ? "page" : undefined}
-              className={`flex min-h-11 items-center border-b border-steel-100 text-sm font-semibold ${
-                isActiveRoute(pathname, item.href) ? "text-orange-600" : "text-navy-900"
+              className={`mobile-navigation-item flex min-h-12 items-center text-sm font-semibold ${
+                isActiveRoute(pathname, item.href) ? "text-orange-600" : "text-navy-950"
               }`}
               onClick={closeMenu}
             >
               {item.label}
             </Link>
-          ))}
-        <Link
-          href="/products/categories"
-          className="flex min-h-11 items-center border-b border-steel-100 pl-4 text-sm font-medium text-steel-700"
-          onClick={closeMenu}
-        >
-          Product categories
-        </Link>
+          );
+        })}
         <div className="mt-4 flex flex-col gap-3">
-          <Link href="/contact" className="button-primary justify-center" onClick={closeMenu}>
-            Request a quote <ArrowUpRight size={16} aria-hidden="true" />
+          <Link
+            href="/contact#enquiry"
+            className="button-primary justify-center"
+            onClick={closeMenu}
+          >
+            Enquiry <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
           <Link
             href="/downloads"
-            className="inline-flex min-h-10 items-center justify-center border border-steel-200 text-sm font-semibold text-navy-900"
+            className="inline-flex min-h-10 items-center justify-center border border-steel-200 text-sm font-semibold text-navy-950"
             onClick={closeMenu}
           >
             Download catalogue

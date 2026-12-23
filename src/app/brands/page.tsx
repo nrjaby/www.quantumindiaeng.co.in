@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { PageHero } from "@/components/common/page-hero";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { LightPageHero } from "@/components/common/page-hero";
 import {
   getProductBrandHref,
   productBrands,
@@ -25,7 +25,7 @@ const brandDescriptions: Record<string, string> = {
 export default function BrandsPage() {
   return (
     <main>
-      <PageHero
+      <LightPageHero
         eyebrow="Manufacturer portfolio"
         title="Product ranges from ARI Armaturen and Rotex."
         description="Browse manufacturer products represented in our catalogue. Product availability, documentation, warranty and commercial arrangements are confirmed for each enquiry."
@@ -34,9 +34,9 @@ export default function BrandsPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Manufacturers" }]}
       />
 
-      <section className="page-gutter py-14 sm:py-20">
+      <section className="page-gutter py-12 sm:py-16">
         <div className="mx-auto max-w-[1440px]">
-          <div className="mb-9 max-w-3xl">
+          <div className="mb-7 max-w-3xl">
             <span className="eyebrow">Brands in the catalogue</span>
             <h2 className="section-title mt-4 text-navy-950">
               Find a manufacturer, then explore its product range.
@@ -84,11 +84,43 @@ export default function BrandsPage() {
                       </span>
                     ))}
                   </div>
+
+                  <div className="mt-6">
+                    <h4 className="text-xs font-bold uppercase tracking-[0.1em] text-steel-500">
+                      Products in this catalogue
+                    </h4>
+                    <ul className="mt-2 divide-y divide-steel-100 border-y border-steel-100">
+                      {brandProducts.slice(0, 3).map((product) => (
+                        <li key={product.slug}>
+                          <Link
+                            href={`/products/${product.slug}`}
+                            className="group flex items-center justify-between gap-3 py-3"
+                          >
+                            <span>
+                              <span className="block text-[0.65rem] font-semibold text-steel-500">
+                                {product.category}
+                              </span>
+                              <span className="mt-1 block text-sm font-semibold text-navy-950 group-hover:text-orange-600">
+                                {product.name}
+                              </span>
+                            </span>
+                            <ArrowUpRight
+                              size={15}
+                              className="shrink-0 text-steel-500 group-hover:text-orange-600"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
                   <Link
                     href={getProductBrandHref(brand)}
                     className="mt-6 inline-flex items-center gap-2 border-t border-steel-100 pt-5 text-sm font-bold text-navy-950 hover:text-orange-600"
                   >
-                    View {brand} products <ArrowRight size={15} aria-hidden="true" />
+                    Browse all {brandProducts.length} {brand} products{" "}
+                    <ArrowRight size={15} aria-hidden="true" />
                   </Link>
                 </article>
               );

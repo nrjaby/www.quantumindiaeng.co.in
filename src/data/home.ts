@@ -119,6 +119,7 @@ export const homeContent = {
     )
     .map((product) => ({
       name: product.name,
+      brand: product.brand,
       category: product.category,
       image: product.image,
       href: `/products/${product.slug}`,
