@@ -49,7 +49,7 @@ export default function ContactPage() {
               <h3 className="text-sm font-bold text-navy-950">
                 {companyDetails.name}
               </h3>
-              <p className="mt-1 text-xs leading-5 text-steel-500">
+              <p className="mt-0.5 text-xs leading-5 text-steel-500">
                 {companyDetails.specialization}
               </p>
               <address className="mt-4 space-y-2 text-xs leading-5 text-steel-700 not-italic">
@@ -83,7 +83,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div id="enquiry" className="border border-steel-200 bg-[#f8fafc] p-5 sm:p-8">
+          <div id="enquiry" className="border border-steel-200 bg-paper p-5 sm:p-8">
             <h2 className="text-xl font-bold text-navy-950">Request a quote</h2>
             <p className="mt-2 text-sm text-steel-700">
               Required fields are marked with an asterisk.

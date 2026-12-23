@@ -5,7 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { desktopNavigation, navigation, productMenuGroups } from "@/data/navigation";
+import { withPublicBasePath } from "@/lib/public-path";
+import {
+  desktopNavigation,
+  navigation,
+  productMenuGroups,
+  resourceNavigation,
+} from "@/data/navigation";
 
 function isActiveRoute(pathname: string, href: string) {
   return href === "/"
@@ -22,17 +28,22 @@ function linkClasses(active: boolean) {
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
   const pathname = usePathname();
   const productsActive = isActiveRoute(pathname, "/products");
+  const resourcesActive = resourceNavigation.some((item) =>
+    isActiveRoute(pathname, item.href),
+  );
 
   const closeMenu = () => {
     setMenuOpen(false);
     setProductsOpen(false);
+    setResourcesOpen(false);
   };
 
   return (
     <header className="sticky top-0 z-50 border-b border-steel-100 bg-white">
-      <div className="page-gutter mx-auto flex h-[62px] max-w-[1440px] items-center justify-between gap-5">
+      <div className="page-gutter mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4">
         <Link
           href="/"
           aria-label="Quantum India Engineering home"
@@ -40,19 +51,19 @@ export function SiteHeader() {
           onClick={closeMenu}
         >
           <Image
-            src="/images/brands/quantum-india-engineering-logo.png"
+            src={withPublicBasePath("/images/brands/quantum-india-engineering-logo.png")}
             alt="Quantum India Engineering — Steam Engineering & Process Automation"
             width={1580}
             height={380}
-            sizes="(max-width: 640px) 62vw, 250px"
+            sizes="(max-width: 640px) 62vw, 210px"
             priority
-            className="h-auto max-h-[58px] w-[clamp(195px,62vw,250px)] object-contain"
+            className="h-auto max-h-[54px] w-[clamp(170px,18vw,210px)] object-contain"
           />
         </Link>
 
         <nav
           aria-label="Main navigation"
-          className="hidden h-full items-center gap-3 xl:flex 2xl:gap-4"
+          className="hidden h-full items-center gap-3 xl:flex 2xl:gap-5"
         >
           {desktopNavigation.map((item) =>
             item.label === "Products" ? (
@@ -116,6 +127,57 @@ export function SiteHeader() {
                   </Link>
                 </div>
               </div>
+            ) : item.label === "Resources" ? (
+              <div
+                key={item.href}
+                className="relative flex h-full items-center gap-0.5"
+                onMouseLeave={() => setResourcesOpen(false)}
+              >
+                <Link
+                  href={item.href}
+                  aria-current={resourcesActive ? "page" : undefined}
+                  className={linkClasses(resourcesActive)}
+                  onMouseEnter={() => setResourcesOpen(true)}
+                >
+                  {item.label}
+                </Link>
+                <button
+                  type="button"
+                  aria-label="Show resource navigation"
+                  aria-expanded={resourcesOpen}
+                  aria-controls="resources-navigation"
+                  className="flex h-8 w-5 items-center justify-center text-navy-900 hover:text-orange-600"
+                  onClick={() => setResourcesOpen((open) => !open)}
+                >
+                  <ChevronDown
+                    size={13}
+                    className={`transition-transform ${resourcesOpen ? "rotate-180" : ""}`}
+                    aria-hidden="true"
+                  />
+                </button>
+                <div
+                  id="resources-navigation"
+                  aria-hidden={!resourcesOpen}
+                  inert={!resourcesOpen}
+                  className={`nav-dropdown nav-dropdown--resources ${resourcesOpen ? "is-open" : ""}`}
+                >
+                  <div className="nav-dropdown-grid">
+                    <div>
+                      <h2 className="nav-dropdown-heading">Resources</h2>
+                      {resourceNavigation.map((link) => (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          className="nav-dropdown-link"
+                          onClick={() => setResourcesOpen(false)}
+                        >
+                          {link.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
             ) : (
               <Link
                 key={item.href}
@@ -128,6 +190,13 @@ export function SiteHeader() {
             ),
           )}
         </nav>
+
+        <Link
+          href="/contact#enquiry"
+          className="button-primary desktop-quote-link min-h-10 shrink-0 px-4 text-[0.7rem]"
+        >
+          Request a Quote <ArrowUpRight size={15} aria-hidden="true" />
+        </Link>
 
         <button
           type="button"

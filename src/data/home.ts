@@ -4,95 +4,110 @@ import type {
   ImageCard,
   ProductRange,
 } from "@/types/site";
-import { productCategories, products } from "@/data/products";
+import { getProductCategoryHref, products } from "@/data/products";
+import { withPublicBasePath } from "@/lib/public-path";
 
 const unsplash = (photoId: string, width = 1200) =>
   `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=85`;
 
 const featuredProductSlugs = [
-  "pneumatic-globe-control-valve",
-  "thermostatic-steam-trap",
-  "digital-valve-positioner",
-  "spring-loaded-safety-valve",
+  "ari-ari-stevi-smart-440-441",
+  "ari-cona-s",
+  "rotex-rtx-3-prime",
+  "ari-safe-901902",
 ];
 
 export const homeContent = {
   heroImage: unsplash("photo-1516937941344-00b4e0337589", 2200),
+  introImage: unsplash("photo-1581092160562-40aa08e78837", 1400),
+  expertiseImage: unsplash("photo-1581092580497-e0d23cbdf1dc", 1400),
   productRanges: [
     {
       title: "Control valves",
       description:
         "Flow, pressure and temperature control for demanding process duties.",
       category: "Control Valves",
-      productCount: products.filter(
-        (product) => product.category === "Control Valves",
-      ).length,
       icon: "valve",
-      href: "/products?category=Control%20Valves",
+      href: getProductCategoryHref("Control Valves"),
     },
     {
       title: "Steam traps",
       description:
         "Condensate management options for efficient, reliable steam systems.",
       category: "Steam Traps",
-      productCount: products.filter(
-        (product) => product.category === "Steam Traps",
-      ).length,
       icon: "steam",
-      href: "/products?category=Steam%20Traps",
+      href: getProductCategoryHref("Steam Traps"),
     },
     {
-      title: "Positioners & automation",
+      title: "Smart Positioners",
       description:
-        "Positioning and instrumentation options for responsive control loops.",
-      category: "Positioners",
-      productCount: products.filter(
-        (product) => product.category === "Positioners",
-      ).length,
+        "Digital positioning and feedback for responsive control loops.",
+      category: "Smart Positioners",
       icon: "automation",
-      href: "/products?category=Positioners",
+      href: getProductCategoryHref("Smart Positioners"),
     },
   ] satisfies ProductRange[],
   categories: [
     {
-      title: "Control valves",
+      title: "Control Valves",
       description: "Modulating equipment for flow, pressure and temperature.",
-      image: "/images/products/actuated-control-valves.jpg",
+      image: withPublicBasePath("/images/products/actuated-control-valves.jpg"),
       imageFit: "contain",
-      href: "/products?category=Control%20Valves",
+      href: getProductCategoryHref("Control Valves"),
     },
     {
-      title: "Steam systems",
+      title: "Steam Traps",
       description: "Components that support reliable process heating.",
-      image: "/images/products/steam-trap-cutaway.jpg",
+      image: withPublicBasePath("/images/products/steam-trap-cutaway.jpg"),
       imageFit: "contain",
-      href: "/products?category=Steam%20Traps",
+      href: getProductCategoryHref("Steam Traps"),
     },
     {
-      title: "Isolation valves",
-      description: "Robust shut-off solutions for utility and process lines.",
-      image: "/images/products/globe-valve-cutaway.jpg",
-      imageFit: "contain",
-      href: "/products?category=Isolation%20Valves",
-    },
-    {
-      title: "Safety and relief",
+      title: "Safety Valves",
       description: "Pressure protection for critical operating conditions.",
-      image: "/images/products/safety-valve-cutaway.jpg",
+      image: withPublicBasePath("/images/products/safety-valve-cutaway.jpg"),
       imageFit: "contain",
-      href: "/products?category=Safety%20Valves",
+      href: getProductCategoryHref("Safety Valves"),
     },
     {
-      title: "Check valves",
+      title: "Check Valves",
       description: "Non-return protection for pumps and process equipment.",
-      image: unsplash("photo-1516937941344-00b4e0337589", 900),
-      href: "/products?category=Check%20Valves",
+      image: withPublicBasePath("/images/products/industrial-valves.jpg"),
+      href: getProductCategoryHref("Check Valves"),
     },
     {
-      title: "Instrumentation",
+      title: "Smart Positioners",
       description: "Positioning and feedback for responsive control loops.",
-      image: unsplash("photo-1581091226825-a6a2a5aee158", 900),
-      href: "/products?category=Positioners",
+      image: withPublicBasePath("/images/products/pressure-gauges.jpg"),
+      href: getProductCategoryHref("Smart Positioners"),
+    },
+    {
+      title: "Strainers",
+      description: "Pipeline debris protection for downstream equipment.",
+      image: withPublicBasePath("/images/products/strainer-cutaway.jpg"),
+      imageFit: "contain",
+      href: getProductCategoryHref("Strainers"),
+    },
+    {
+      title: "Globe Valves",
+      description: "Shut-off and throttling for steam and process media.",
+      image: withPublicBasePath("/images/products/globe-valve-cutaway.jpg"),
+      imageFit: "contain",
+      href: getProductCategoryHref("Globe Valves"),
+    },
+    {
+      title: "Positioners",
+      description: "Electro-pneumatic positioning for control valves.",
+      image: withPublicBasePath("/images/products/actuated-control-valves.jpg"),
+      imageFit: "contain",
+      href: getProductCategoryHref("Positioners"),
+    },
+    {
+      title: "Pressure Reducing Valves",
+      description: "Pressure regulation for steam, water and gas systems.",
+      image: withPublicBasePath("/images/products/pneumatic-control-valve-cutaway.jpg"),
+      imageFit: "contain",
+      href: getProductCategoryHref("Pressure Reducing Valves"),
     },
   ] satisfies ImageCard[],
   products: products
@@ -104,7 +119,6 @@ export const homeContent = {
     )
     .map((product) => ({
       name: product.name,
-      brand: product.brand,
       category: product.category,
       image: product.image,
       href: `/products/${product.slug}`,
@@ -115,7 +129,7 @@ export const homeContent = {
     {
       title: "Oil & gas",
       description: "Equipment for upstream, midstream and downstream duties.",
-      image: unsplash("photo-1516937941344-00b4e0337589", 1000),
+      image: unsplash("photo-1567789884554-0b844b597180", 1000),
       href: "/industries/oil-gas",
     },
     {
@@ -133,13 +147,13 @@ export const homeContent = {
     {
       title: "Food & beverage",
       description: "Flow solutions for hygienic production and utility systems.",
-      image: unsplash("photo-1581092160562-40aa08e78837", 1000),
+      image: withPublicBasePath("/images/products/industrial-machine-valves.jpg"),
       href: "/industries/food-beverage",
     },
     {
       title: "Chemical",
       description: "Materials and valve options selected for process media.",
-      image: unsplash("photo-1567789884554-0b844b597180", 1000),
+      image: unsplash("photo-1581091226825-a6a2a5aee158", 1000),
       href: "/industries/chemical",
     },
     {
@@ -149,51 +163,31 @@ export const homeContent = {
       href: "/industries/water-wastewater",
     },
   ] satisfies ImageCard[],
-  partners: ["ARCADIA", "NORDEN", "FLUXON", "KELMAR", "VECTRA"],
+  partners: [],
   articles: [
     {
       category: "Engineering",
       date: "May 16, 2025",
       title: "Selecting a valve for demanding process conditions",
-      image: unsplash("photo-1581092160562-40aa08e78837", 1000),
+      image: withPublicBasePath("/images/products/actuated-control-valve-cutaway.jpg"),
       href: "/blog/selecting-process-valves",
     },
     {
       category: "Maintenance",
       date: "April 28, 2025",
       title: "Practical steps for longer pump service life",
-      image: unsplash("photo-1581092580497-e0d23cbdf1dc", 1000),
+      image: withPublicBasePath("/images/products/industrial-pumps.jpg"),
       href: "/blog/pump-service-life",
     },
     {
       category: "Operations",
       date: "April 02, 2025",
       title: "Improving reliability in industrial utility systems",
-      image: unsplash("photo-1516937941344-00b4e0337589", 1000),
+      image: withPublicBasePath("/images/products/shutoff-valve.jpg"),
       href: "/blog/industrial-system-reliability",
     },
   ] satisfies Article[],
-  testimonials: [
-    {
-      quote:
-        "Quantum India Engineering's team understood the operating constraints from day one. Their technical support made a complex package straightforward.",
-      name: "Operations Director",
-      company: "Regional Water Utility",
-    },
-    {
-      quote:
-        "We value a partner who follows through. The product guidance and delivery coordination have been consistently dependable.",
-      name: "Project Procurement Lead",
-      company: "Process Engineering Group",
-    },
-  ],
 };
-
-export const companyStats = [
-  { value: String(products.length), label: "products listed" },
-  { value: String(homeContent.industries.length), label: "industry areas" },
-  { value: String(productCategories.length), label: "product categories" },
-];
 
 export const companyMilestones = [
   {

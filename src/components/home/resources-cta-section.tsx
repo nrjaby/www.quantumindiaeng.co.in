@@ -8,7 +8,7 @@ import { homeContent } from "@/data/home";
 export function ResourcesCtaSection() {
   return (
     <>
-      <section id="resources" className="scroll-mt-[62px] bg-[#f8fafc] py-16 sm:py-[88px]">
+      <section id="resources" className="scroll-mt-[72px] bg-paper py-16 sm:py-[88px]">
         <div className="page-gutter mx-auto max-w-[1440px]">
           <div className="mb-8 flex flex-col justify-between gap-5 md:mb-10 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -68,7 +68,7 @@ export function ResourcesCtaSection() {
 
       <section
         id="contact"
-        className="scroll-mt-[62px] bg-white py-16 sm:py-[88px]"
+        className="scroll-mt-[72px] bg-white py-16 sm:py-[88px]"
       >
         <div className="page-gutter mx-auto grid max-w-[1440px] gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
           <div className="lg:pt-3">
@@ -95,7 +95,7 @@ export function ResourcesCtaSection() {
               </Link>
             </div>
           </div>
-          <div id="enquiry" className="border border-steel-200 bg-[#f8fafc] p-5 sm:p-8">
+          <div id="enquiry" className="border border-steel-200 bg-paper p-5 sm:p-8">
             <h3 className="text-xl font-bold text-navy-950">Request a quote</h3>
             <p className="mt-2 text-sm text-steel-700">
               Required fields are marked with an asterisk.

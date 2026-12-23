@@ -7,7 +7,7 @@ export function IndustrySection() {
   return (
     <section
       id="industries"
-      className="scroll-mt-[62px] bg-[#f8fafc] py-16 sm:py-[88px]"
+      className="scroll-mt-[72px] bg-paper py-16 sm:py-[88px]"
     >
       <div className="page-gutter mx-auto max-w-[1440px]">
         <div className="mb-8 flex flex-col justify-between gap-5 md:mb-10 md:flex-row md:items-end">

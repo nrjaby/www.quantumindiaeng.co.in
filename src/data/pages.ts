@@ -1,3 +1,5 @@
+import { withPublicBasePath } from "@/lib/public-path";
+
 export const services = [
   {
     number: "01",
@@ -49,20 +51,20 @@ export const downloadResources = [
     title: "Quantum India Engineering product overview",
     description:
       "An introduction to product families and application support from Quantum India Engineering.",
-    file: "/downloads/quantum-india-engineering-product-overview.txt",
+    file: withPublicBasePath("/downloads/quantum-india-engineering-product-overview.txt"),
   },
   {
     type: "Technical reference",
     title: "Valve selection checklist",
     description:
       "Operating details to collect when reviewing a valve for an industrial application.",
-    file: "/downloads/valve-selection-checklist.txt",
+    file: withPublicBasePath("/downloads/valve-selection-checklist.txt"),
   },
   {
     type: "Application worksheet",
     title: "Process information checklist",
     description:
       "A preparation list for product and application discussions with our team.",
-    file: "/downloads/application-information.txt",
+    file: withPublicBasePath("/downloads/application-information.txt"),
   },
 ];

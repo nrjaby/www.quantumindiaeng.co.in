@@ -25,7 +25,6 @@ export type ProductRange = {
   title: string;
   description: string;
   category: string;
-  productCount: number;
   href: string;
   icon: "steam" | "valve" | "automation";
 };

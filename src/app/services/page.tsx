@@ -73,7 +73,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-[#f8fafc] py-12 sm:py-16">
+      <section className="bg-paper py-12 sm:py-16">
         <div className="page-gutter mx-auto max-w-[1440px]">
           <span className="eyebrow">How we work</span>
           <h2 className="section-title mt-4 text-navy-950">A clear, practical process.</h2>

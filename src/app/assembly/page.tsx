@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import { AssemblyExamples } from "@/components/assembly-examples";
 
 export const metadata: Metadata = {
   title: "Assembly",
   description:
-    "Learn how Quantum India Engineering coordinates industrial valve and actuator assembly requirements.",
+    "Explore representative valve, positioner and steam-trap assembly packages and the requirements to confirm for each project.",
 };
 
 const assemblySteps = [
@@ -39,11 +40,11 @@ export default function AssemblyPage() {
           </nav>
           <span className="eyebrow text-orange-300">Assembly and coordination</span>
           <h1 className="mt-4 max-w-3xl text-[clamp(2.25rem,4vw,3rem)] font-extrabold leading-tight tracking-[-0.045em]">
-            Equipment packages prepared around the application.
+            Assembly support shaped around the application.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">
-            Coordinate valve, actuator and accessory requirements before
-            delivery, with attention to the details that support installation.
+            Bring valve, actuator, positioner and steam-system requirements
+            together before confirming a package for your project.
           </p>
         </div>
       </section>
@@ -53,7 +54,7 @@ export default function AssemblyPage() {
           <div>
             <span className="eyebrow">Assembly support</span>
             <h2 className="section-title mt-4 text-navy-950">
-              Reduce friction between specification and installation.
+              Confirm the details before equipment is specified.
             </h2>
             <p className="mt-4 text-sm leading-7 text-steel-700">
               Assembly and package requirements vary by product and site. Share
@@ -67,7 +68,7 @@ export default function AssemblyPage() {
           <ol className="divide-y divide-steel-200 border-y border-steel-200">
             {assemblySteps.map((step, index) => (
               <li key={step} className="flex gap-4 py-5">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#f8fafc] text-xs font-bold text-navy-950">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-paper text-xs font-bold text-navy-950">
                   {index + 1}
                 </span>
                 <p className="flex-1 text-sm leading-6 text-steel-700">{step}</p>
@@ -77,6 +78,8 @@ export default function AssemblyPage() {
           </ol>
         </div>
       </section>
+
+      <AssemblyExamples />
     </main>
   );
 }

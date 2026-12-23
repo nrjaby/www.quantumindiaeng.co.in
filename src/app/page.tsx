@@ -6,7 +6,6 @@ import { ResourcesCtaSection } from "@/components/home/resources-cta-section";
 import {
   AdvantageSection,
   PartnerSection,
-  ProofSection,
   ServicesSection,
 } from "@/components/home/trust-sections";
 
@@ -16,11 +15,10 @@ export default function HomePage() {
       <HeroSection />
       <IntroSection />
       <ProductSections />
+      <IndustrySection />
       <AdvantageSection />
       <ServicesSection />
-      <IndustrySection />
       <PartnerSection />
-      <ProofSection />
       <ResourcesCtaSection />
     </main>
   );

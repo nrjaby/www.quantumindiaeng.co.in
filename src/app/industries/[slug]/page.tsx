@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getIndustryBySlug, industries } from "@/data/industries";
+import { getProductCategoryHref } from "@/data/products";
 
 type IndustryPageProps = {
   params: Promise<{ slug: string }>;
@@ -86,7 +87,7 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
         </div>
       </section>
 
-      <section className="bg-[#f8fafc]">
+      <section className="bg-paper">
         <div className="page-gutter mx-auto grid max-w-[1440px] gap-8 py-12 sm:py-16 md:grid-cols-2 md:gap-14">
           <div>
             <h2 className="text-xl font-bold text-navy-950">Common applications</h2>
@@ -105,7 +106,7 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
               {industry.solutions.map((solution) => (
                 <Link
                   key={solution}
-                  href={`/products?category=${encodeURIComponent(solution)}`}
+                  href={getProductCategoryHref(solution)}
                   className="rounded-full border border-steel-200 bg-white px-4 py-2 text-xs font-semibold text-navy-950 hover:border-navy-950"
                 >
                   {solution}

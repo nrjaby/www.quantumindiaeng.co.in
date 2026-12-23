@@ -2,9 +2,16 @@
 
 import type { FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import { companyDetails } from "@/data/company";
 
 export function ContactForm() {
+  const [product, setProduct] = useState("");
+
+  useEffect(() => {
+    setProduct(new URLSearchParams(window.location.search).get("product") ?? "");
+  }, []);
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -82,6 +89,8 @@ export function ContactForm() {
         Product or category
         <input
           name="product"
+          value={product}
+          onChange={(event) => setProduct(event.target.value)}
           className={inputClasses}
           placeholder="Product, valve type or application"
         />

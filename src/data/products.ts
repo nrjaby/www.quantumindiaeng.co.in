@@ -1,3 +1,5 @@
+import { withPublicBasePath } from "@/lib/public-path";
+
 export type ProductSpecification = {
   label: string;
   value: string;
@@ -23,259 +25,619 @@ export type Product = {
   features: string[];
 };
 
-export const products: Product[] = [
-  {
-    slug: "pneumatic-globe-control-valve",
-    name: "Pneumatic Globe Control Valve",
-    brand: "Norden",
-    category: "Control Valves",
-    summary:
-      "A modulating control valve for accurate flow and pressure regulation in demanding process systems.",
-    image: "/images/products/pneumatic-control-valve-cutaway.jpg",
-    imageAlt: "Cutaway illustration of a blue pneumatic globe control valve",
+const specifications = (
+  ...rows: [label: string, value: string][]
+): ProductSpecification[] =>
+  rows.map(([label, value]) => ({ label, value }));
+
+const categoryImages: Record<
+  string,
+  Pick<Product, "image" | "imageAlt" | "imageFit">
+> = {
+  "Check Valves": {
+    image: withPublicBasePath("/images/products/industrial-pumps.jpg"),
+    imageAlt: "Industrial pumps connected to large process pipes",
     imageFit: "contain",
-    galleryImages: [
-      {
-        src: "/images/products/actuated-control-valve-cutaway.jpg",
-        alt: "Cutaway illustration of a blue control valve with diaphragm actuator",
-      },
-    ],
-    industries: ["Chemical", "Power & Energy", "Food & Beverage"],
-    specifications: [
-      { label: "Nominal size", value: "DN 15-200" },
-      { label: "Pressure rating", value: "PN 16-40" },
-      { label: "Actuation", value: "Pneumatic" },
-      { label: "Body material", value: "Carbon or stainless steel" },
-    ],
-    features: [
-      "Stable modulating performance",
-      "Configurable trim and actuator options",
-      "Application-specific sizing support",
-    ],
   },
-  {
-    slug: "electric-butterfly-control-valve",
-    name: "Electric Butterfly Control Valve",
-    brand: "Arcadia",
-    category: "Control Valves",
-    summary:
-      "Compact quarter-turn control for utility and process lines where reliable modulation matters.",
-    image: "/images/products/actuated-control-valves.jpg",
-    imageAlt: "Blue industrial control valves with pneumatic and electric actuators",
+  "Control Valves": {
+    image: withPublicBasePath("/images/products/pneumatic-control-valve-cutaway.jpg"),
+    imageAlt: "Cutaway illustration of a pneumatic control valve",
     imageFit: "contain",
-    industries: ["Water & Wastewater", "Chemical", "Power & Energy"],
-    specifications: [
-      { label: "Nominal size", value: "DN 50-300" },
-      { label: "Pressure rating", value: "PN 10-25" },
-      { label: "Actuation", value: "Electric" },
-      { label: "Body material", value: "Ductile iron or stainless steel" },
-    ],
-    features: [
-      "Space-saving quarter-turn design",
-      "Electric actuator options",
-      "Suitable for utility and process duties",
-    ],
   },
-  {
-    slug: "thermostatic-steam-trap",
-    name: "Thermostatic Steam Trap",
-    brand: "Fluxon",
-    category: "Steam Traps",
-    summary:
-      "A condensate removal solution designed to support efficient heat transfer and dependable steam systems.",
-    image: "/images/products/steam-trap-cutaway.jpg",
-    imageAlt: "Cutaway illustration showing a float mechanism inside a steam trap",
+  "Globe Valves": {
+    image: withPublicBasePath("/images/products/globe-valve-cutaway.jpg"),
+    imageAlt: "Cutaway illustration of an industrial globe valve",
     imageFit: "contain",
-    industries: ["Food & Beverage", "Pharmaceutical", "Textiles"],
-    specifications: [
-      { label: "Connection", value: "Threaded or flanged" },
-      { label: "Pressure rating", value: "PN 16-40" },
-      { label: "Maximum temperature", value: "Up to 300 C" },
-      { label: "Body material", value: "Carbon steel or stainless steel" },
-    ],
-    features: [
-      "Automatic condensate discharge",
-      "Thermostatic operation",
-      "Serviceable internal components",
-    ],
   },
-  {
-    slug: "float-thermostatic-steam-trap",
-    name: "Float and Thermostatic Steam Trap",
-    brand: "Norden",
-    category: "Steam Traps",
-    summary:
-      "Continuous condensate discharge for heat exchangers and process equipment operating under variable loads.",
-    image: "/images/products/steam-trap-cutaway.jpg",
-    imageAlt: "Cutaway illustration showing a float mechanism inside a steam trap",
+  Positioners: {
+    image: withPublicBasePath("/images/products/actuated-control-valves.jpg"),
+    imageAlt: "Industrial control valves with pneumatic actuators",
     imageFit: "contain",
-    industries: ["Food & Beverage", "Chemical", "Textiles"],
-    specifications: [
-      { label: "Connection", value: "Flanged" },
-      { label: "Pressure rating", value: "PN 16-40" },
-      { label: "Maximum temperature", value: "Up to 250 C" },
-      { label: "Body material", value: "Cast steel" },
-    ],
-    features: [
-      "Continuous condensate handling",
-      "Air venting during start-up",
-      "Designed for variable process loads",
-    ],
   },
-  {
-    slug: "spring-loaded-safety-valve",
-    name: "Spring-Loaded Safety Valve",
-    brand: "Arcadia",
-    category: "Safety Valves",
-    summary:
-      "Pressure protection for steam, gas and liquid services, configured to suit the application.",
-    image: "/images/products/safety-valve-cutaway.jpg",
-    imageAlt: "Cutaway illustration of a spring-loaded blue safety valve",
+  "Pressure Reducing Valves": {
+    image: withPublicBasePath("/images/products/pneumatic-control-valve-cutaway.jpg"),
+    imageAlt: "Cutaway illustration of an industrial control valve",
     imageFit: "contain",
-    industries: ["Power & Energy", "Chemical", "Oil & Gas"],
-    specifications: [
-      { label: "Nominal size", value: "DN 15-150" },
-      { label: "Pressure setting", value: "Application specific" },
-      { label: "Service", value: "Steam, gas or liquid" },
-      { label: "Body material", value: "Carbon or stainless steel" },
-    ],
-    features: [
-      "Adjustable pressure setting",
-      "Multiple trim and material options",
-      "Selection support for process conditions",
-    ],
   },
+  "Safety Valves": {
+    image: withPublicBasePath("/images/products/safety-valve-cutaway.jpg"),
+    imageAlt: "Cutaway illustration of a spring-loaded safety valve",
+    imageFit: "contain",
+  },
+  "Smart Positioners": {
+    image: withPublicBasePath("/images/products/actuated-control-valve-cutaway.jpg"),
+    imageAlt: "Cutaway illustration of a control valve and actuator",
+    imageFit: "contain",
+  },
+  "Steam Traps": {
+    image: withPublicBasePath("/images/products/steam-trap-cutaway.jpg"),
+    imageAlt: "Cutaway illustration showing a mechanism inside a steam trap",
+    imageFit: "contain",
+  },
+  Strainers: {
+    image: withPublicBasePath("/images/products/y-strainer-cutaway.jpg"),
+    imageAlt: "Cutaway illustration of a Y-pattern strainer and screen",
+    imageFit: "contain",
+  },
+};
+
+const catalogueProducts: Omit<
+  Product,
+  "image" | "imageAlt" | "imageFit"
+>[] = [
   {
-    slug: "swing-check-valve",
-    name: "Swing Check Valve",
-    brand: "Norden",
+    slug: "ari-ari-checko-d",
+    name: "ARI-CHECKO D",
+    brand: "ARI Armaturen",
     category: "Check Valves",
     summary:
-      "A non-return valve for protecting pumps and process equipment from reverse flow.",
-    image: "/images/products/industrial-pumps.jpg",
-    imageAlt: "Industrial pumps connected to large process pipes",
-    industries: ["Water & Wastewater", "Power & Energy", "Oil & Gas"],
-    specifications: [
-      { label: "Nominal size", value: "DN 25-300" },
-      { label: "Pressure rating", value: "PN 10-40" },
-      { label: "Connection", value: "Flanged" },
-      { label: "Body material", value: "Cast or ductile iron" },
-    ],
+      "A compact wafer-style check valve that prevents reverse flow and helps protect pumps and equipment.",
+    industries: ["Water & Wastewater", "Oil & Gas", "Power & Energy"],
+    specifications: specifications(
+      ["Type", "Disc check valve, wafer / clamping version"],
+      ["Nominal size", "DN15–200"],
+      ["Pressure rating", "PN6 – PN40"],
+      ["Body & trim", "Stainless steel"],
+      ["Installation", "Clamped between flanges (wafer)"],
+      ["Set pressure", "Approx. 0.1 bar"],
+    ),
     features: [
-      "Automatic non-return operation",
-      "Horizontal or vertical installation options",
-      "Robust serviceable construction",
+      "Compact wafer body fits between standard flanges",
+      "Spring-loaded disc supports fast, quiet closing",
+      "Stainless internals provide corrosion resistance",
+      "Suitable for installation in any orientation",
     ],
   },
   {
-    slug: "y-pattern-strainer",
-    name: "Y-Pattern Strainer",
-    brand: "Fluxon",
-    category: "Strainers",
+    slug: "ari-ari-checko-v",
+    name: "ARI-CHECKO V",
+    brand: "ARI Armaturen",
+    category: "Check Valves",
     summary:
-      "Pipeline debris protection for downstream valves, pumps and instrumentation.",
-    image: "/images/products/strainer-cutaway.jpg",
-    imageAlt: "Cutaway illustration of an industrial strainer and screen",
-    imageFit: "contain",
-    galleryImages: [
-      {
-        src: "/images/products/y-strainer-cutaway.jpg",
-        alt: "Cutaway illustration of a blue Y-pattern strainer with a mesh screen",
-      },
-    ],
-    industries: ["Chemical", "Food & Beverage", "Water & Wastewater"],
-    specifications: [
-      { label: "Nominal size", value: "DN 15-250" },
-      { label: "Pressure rating", value: "PN 16-40" },
-      { label: "Screen", value: "Stainless steel" },
-      { label: "Body material", value: "Carbon or stainless steel" },
-    ],
+      "A non-return valve available in straight-through, angle and Y-pattern forms to prevent backflow.",
+    industries: ["Water & Wastewater", "Oil & Gas", "Power & Energy"],
+    specifications: specifications(
+      ["Type", "Check valve, straight-through / angle / Y-pattern"],
+      ["Nominal size", "DN15–500"],
+      ["Pressure rating", "PN6 – PN40"],
+      ["Body material", "Grey cast iron, SG iron, cast steel, stainless steel"],
+      ["End connection", "Flanged or butt-weld"],
+      ["Sealing", "Metallic (PTFE soft-seal optional)"],
+    ),
     features: [
-      "Replaceable screen element",
-      "Blow-down connection option",
-      "Compact inline installation",
+      "Solid stainless-steel plug and seat",
+      "Stainless resetting spring for reliable closing",
+      "Guided plug and disc",
+      "Leakage class C (metallic) or A (soft seal) per DIN EN 12266-1",
+      "Type-tested to EN ISO 15848-1 / TA-Luft",
     ],
   },
   {
-    slug: "digital-valve-positioner",
-    name: "Digital Valve Positioner",
-    brand: "Arcadia",
+    slug: "ari-ari-stevi-smart-440-441",
+    name: "ARI-STEVI Smart 440-441",
+    brand: "ARI Armaturen",
+    category: "Control Valves",
+    summary:
+      "A two-way control valve for modulating flow, pressure and temperature in process lines.",
+    industries: ["Power & Energy", "Chemical", "Oil & Gas", "Pharmaceutical"],
+    specifications: specifications(
+      ["Type", "Control valve, straight-through (2-way)"],
+      ["Nominal size", "DN15–250"],
+      ["Pressure rating", "PN16 / PN25 / PN40"],
+      ["Body material", "Cast iron, SG iron, cast steel, stainless steel"],
+      ["Temperature range", "-60 °C to +450 °C"],
+      ["Actuator", "Pneumatic or electric (fail-safe optional)"],
+    ),
+    features: [
+      "Pneumatic, electric or fail-safe actuator options",
+      "Stem protected by bellows with maintenance-free O-ring",
+      "Stem-sealing options for temperatures up to 450 °C",
+      "Explosion-proof actuator version available",
+    ],
+  },
+  {
+    slug: "ari-ari-stevi-smart-450-451",
+    name: "ARI-STEVI Smart 450-451",
+    brand: "ARI Armaturen",
+    category: "Control Valves",
+    summary:
+      "A three-way mixing or diverting control valve for modulating process flow.",
+    industries: ["Power & Energy", "Chemical", "Oil & Gas", "Pharmaceutical"],
+    specifications: specifications(
+      ["Type", "Control valve, 3-way (mixing / diverting)"],
+      ["Nominal size", "DN15–150"],
+      ["Pressure rating", "PN16 / PN25 / PN40"],
+      ["Body material", "Cast iron, SG iron, cast steel, stainless steel"],
+      ["Temperature range", "-60 °C to +450 °C"],
+      ["Actuator", "Pneumatic or electric"],
+    ),
+    features: [
+      "Mixing or diverting service in one valve body",
+      "Optional screwed seat ring",
+      "Stem protected by bellows",
+      "Explosion-proof actuator version available",
+    ],
+  },
+  {
+    slug: "ari-ari-stevi-pro-470-471-ansi",
+    name: "ARI-STEVI Pro 470-471 ANSI",
+    brand: "ARI Armaturen",
+    category: "Control Valves",
+    summary:
+      "A pneumatic control valve for precise modulation of flow, pressure and temperature.",
+    industries: ["Power & Energy", "Chemical", "Oil & Gas", "Pharmaceutical"],
+    specifications: specifications(
+      ["Type", "Control valve, straight-through, blow-out-proof stem"],
+      ["Nominal size", 'DN25–200 / NPS 1"–8"'],
+      ["Pressure rating", "ANSI 150 / ANSI 300"],
+      ["Body material", "Cast steel (SA216 WCB)"],
+      ["Temperature range", "-29 °C to +425 °C"],
+      ["End connection", "Flanged or butt-weld"],
+    ),
+    features: [
+      "Shaft-guided plug and blow-out-protected stem",
+      "Screwed, replaceable seat ring",
+      "Pneumatic or electric actuator options",
+      "Explosion-proof actuator version available",
+    ],
+  },
+  {
+    slug: "ari-ari-stevi-vario-448-449",
+    name: "ARI-STEVI Vario 448-449",
+    brand: "ARI Armaturen",
+    category: "Control Valves",
+    summary:
+      "A control valve with a replaceable seat for stable flow regulation in process applications.",
+    industries: ["Power & Energy", "Chemical", "Oil & Gas", "Pharmaceutical"],
+    specifications: specifications(
+      ["Type", "Control valve, straight-through, screwed seat ring"],
+      ["Nominal size", 'DN15–100 / NPS ½"–4"'],
+      ["Pressure rating", "ANSI 150"],
+      ["Body material", "Cast steel (SA216 WCB) / stainless (SA351 CF8M)"],
+      ["Temperature range", "-29 °C to +425 °C"],
+      ["Actuator", "Pneumatic or electric"],
+    ),
+    features: [
+      "Replaceable seat with reducible Kvs values",
+      "Optional perforated plug for noise reduction",
+      "Shaft-guided plug for stable control",
+      "Compact body with rotatable bonnet traverse",
+      "Energy-efficient BLDC electric actuator option",
+    ],
+  },
+  {
+    slug: "ari-ari-faba-plus-ansi",
+    name: "ARI-FABA Plus ANSI",
+    brand: "ARI Armaturen",
+    category: "Globe Valves",
+    summary:
+      "A bellows-sealed globe valve for shut-off and throttling in steam, water and process media.",
+    industries: ["Power & Energy", "Chemical", "Oil & Gas"],
+    specifications: specifications(
+      ["Type", "Stop (globe) valve, bellows-sealed"],
+      ["Nominal size", "DN15–250"],
+      ["Pressure rating", "PN16 / PN25 (drilled ANSI 150)"],
+      ["Body material", "SG iron (EN-JS1049)"],
+      ["End connection", "Flanged"],
+      ["Stem sealing", "Double-wall stainless bellows + graphite gland"],
+    ),
+    features: [
+      "Maintenance-free double-wall bellows seal",
+      "Secondary safety gland packing as standard",
+      "Hardened stainless plug and seat with metallic sealing",
+      "Non-rising handwheel with position indicator",
+      "Type-tested to EN ISO 15848-1 / TA-Luft",
+    ],
+  },
+  {
+    slug: "rotex-rtx-1000-e-l-exd-ptr-explosion-proof",
+    name: "RTX 1000 E-L EXD PTR (Explosion Proof)",
+    brand: "Rotex",
     category: "Positioners",
     summary:
-      "Digital position control with configuration and feedback options for pneumatic actuators.",
-    image: "/images/products/pressure-gauges.jpg",
-    imageAlt: "Industrial pressure gauges mounted on process equipment",
-    industries: ["Chemical", "Pharmaceutical", "Power & Energy"],
-    specifications: [
-      { label: "Input signal", value: "4-20 mA" },
-      { label: "Communication", value: "HART option" },
-      { label: "Actuator", value: "Pneumatic" },
-      { label: "Enclosure", value: "Weatherproof options" },
-    ],
+      "An electro-pneumatic positioner with transmitter feedback for repeatable actuator positioning.",
+    industries: ["Oil & Gas", "Chemical", "Power & Energy"],
+    specifications: specifications(
+      ["Type", "Electro-pneumatic positioner with position transmitter"],
+      ["Input signal", "4–20 mA"],
+      ["Feedback", "4–20 mA position transmitter (PTR)"],
+      ["Action", "Single / double acting, linear"],
+      ["Enclosure", "Aluminium alloy, IP66, Ex d (flameproof)"],
+      ["Certification", "Explosion-proof, intrinsically safe, SIL, CuTR"],
+    ),
     features: [
-      "Automatic calibration",
-      "Local status and diagnostics",
-      "Configurable mounting options",
+      "Built-in 4–20 mA position feedback transmitter",
+      "Flameproof (Ex d) enclosure for hazardous areas",
+      "Low air consumption and stainless internals",
+      "Long-life Rotex polymer diaphragm",
+      "Fail-safe operation on air supply failure",
     ],
   },
   {
-    slug: "full-port-ball-valve",
-    name: "Full-Port Ball Valve",
-    brand: "Quantum India Engineering",
-    category: "Isolation Valves",
+    slug: "rotex-rtx-1000-l-weather-proof",
+    name: "RTX 1000 L (Weather Proof)",
+    brand: "Rotex",
+    category: "Positioners",
     summary:
-      "Quarter-turn isolation for process and utility service with a full-bore flow path.",
-    image: "/images/products/globe-valve-cutaway.jpg",
-    imageAlt: "Cutaway illustration of a blue handwheel-operated globe valve",
-    imageFit: "contain",
-    industries: ["Oil & Gas", "Chemical", "Water & Wastewater"],
-    specifications: [
-      { label: "Nominal size", value: "DN 15-200" },
-      { label: "Pressure rating", value: "Class 150-300" },
-      { label: "Connection", value: "Flanged or threaded" },
-      { label: "Body material", value: "Carbon or stainless steel" },
-    ],
+      "An electro-pneumatic positioner for accurate, repeatable control of linear actuators.",
+    industries: ["Oil & Gas", "Chemical", "Power & Energy"],
+    specifications: specifications(
+      ["Type", "Electro-pneumatic valve positioner"],
+      ["Input signal", "4–20 mA"],
+      ["Action", "Single / double acting, linear"],
+      ["Technology", "Flapper-nozzle with poppet relay"],
+      ["Enclosure", "Aluminium alloy, IP66"],
+      ["Certification", "Explosion-proof, SIL, CuTR"],
+    ),
     features: [
-      "Full-port configuration",
-      "Manual and actuated options",
-      "Soft or metal seat variants",
+      "Low air consumption via metal spool and poppet",
+      "Stainless-steel internal moving parts",
+      "Long-life Rotex polymer diaphragm",
+      "High-temperature E/P coil",
+      "Fail-safe operation on air supply failure",
     ],
   },
   {
-    slug: "manual-butterfly-isolation-valve",
-    name: "Manual Butterfly Isolation Valve",
-    brand: "Quantum India Engineering",
-    category: "Butterfly Valves",
+    slug: "rotex-rtx-1000-r-weather-proof",
+    name: "RTX 1000 R (Weather Proof)",
+    brand: "Rotex",
+    category: "Positioners",
     summary:
-      "A compact quarter-turn isolation option for water and utility process lines.",
-    image: "/images/products/industrial-machine-valves.jpg",
-    imageAlt: "Red handwheel valves installed on industrial piping",
-    industries: ["Water & Wastewater", "Power & Energy"],
-    specifications: [
-      { label: "Nominal size", value: "DN 50-400" },
-      { label: "Pressure rating", value: "PN 10-16" },
-      { label: "Operation", value: "Lever or gear operator" },
-      { label: "Body material", value: "Ductile iron or stainless steel" },
-    ],
+      "An electro-pneumatic positioner designed for precise control of rotary actuators.",
+    industries: ["Oil & Gas", "Chemical", "Power & Energy"],
+    specifications: specifications(
+      ["Type", "Electro-pneumatic valve positioner, rotary"],
+      ["Input signal", "4–20 mA"],
+      ["Action", "Single / double acting, rotary"],
+      ["Technology", "Flapper-nozzle with poppet relay"],
+      ["Enclosure", "Aluminium alloy, IP66"],
+      ["Certification", "Explosion-proof, SIL, CuTR"],
+    ),
     features: [
-      "Compact wafer or lug body options",
-      "Manual quarter-turn operation",
-      "Replaceable seat options",
+      "Optimised for rotary (part-turn) actuators",
+      "Low air consumption via metal spool and poppet",
+      "Stainless-steel internal moving parts",
+      "Long-life Rotex polymer diaphragm",
+      "Fail-safe operation on air supply failure",
+    ],
+  },
+  {
+    slug: "rotex-rtx-1200-l-exd-ptr-weather-proof",
+    name: "RTX 1200 L + EXD PTR (Weather Proof)",
+    brand: "Rotex",
+    category: "Positioners",
+    summary:
+      "A pneumatic positioner with transmitter feedback for accurate linear actuator positioning.",
+    industries: ["Oil & Gas", "Chemical", "Power & Energy"],
+    specifications: specifications(
+      ["Type", "Pneumatic valve positioner with position transmitter"],
+      ["Input signal", "0.2–1.0 bar (3–15 psi)"],
+      ["Feedback", "4–20 mA position transmitter (PTR)"],
+      ["Action", "Single / double acting, linear"],
+      ["Enclosure", "Aluminium alloy, IP66, Ex d (flameproof)"],
+      ["Certification", "Explosion-proof, SIL, CuTR"],
+    ),
+    features: [
+      "Direct pneumatic signal input (3–15 psi)",
+      "Built-in position feedback transmitter",
+      "Flameproof (Ex d) enclosure",
+      "Low air consumption and stainless internals",
+      "Fail-safe operation on air supply failure",
+    ],
+  },
+  {
+    slug: "ari-ari-predu",
+    name: "ARI-PREDU",
+    brand: "ARI Armaturen",
+    category: "Pressure Reducing Valves",
+    summary:
+      "A diaphragm-actuated pressure reducing valve for stable downstream steam, water and gas pressure.",
+    industries: ["Power & Energy", "Pharmaceutical", "Food & Beverage"],
+    specifications: specifications(
+      ["Type", "Pressure-reducing valve, diaphragm actuator (DMA)"],
+      ["Nominal size", 'NPS 1"–6"'],
+      ["Pressure rating", "ANSI 150 / ANSI 300"],
+      ["Body material", "Cast steel (SA216 WCB)"],
+      ["Downstream range", "0.2 – 16 barg"],
+      ["End connection", "Flanged, straight-through"],
+    ),
+    features: [
+      "Pressure-balanced via stainless-steel bellows",
+      "Five actuator and three spring sizes for pressure ranges",
+      "Compact, pillar-free construction",
+      "Optional flow divider for noise reduction",
+      "Optional PTFE soft-seal plug",
+    ],
+  },
+  {
+    slug: "ari-ari-preso",
+    name: "ARI-Preso",
+    brand: "ARI Armaturen",
+    category: "Pressure Reducing Valves",
+    summary:
+      "A self-acting, spring-loaded valve for regulating outlet pressure without external power.",
+    industries: ["Power & Energy", "Pharmaceutical", "Food & Beverage"],
+    specifications: specifications(
+      ["Type", "Pressure-reducing valve, spring-loaded, self-acting"],
+      ["Nominal size", "DN15–100"],
+      ["Pressure rating", "PN16"],
+      ["Body material", "Grey cast iron, SG iron, cast steel, stainless steel"],
+      ["Outlet ranges", "0.5–1.5 / 1.0–3.0 / 2.0–5.0 / 4.0–10.0 bar"],
+      ["Leakage rate", "Class IV per DIN EN 1349"],
+    ),
+    features: [
+      "Self-acting with no external power or air required",
+      "Standard stainless-steel bellows seal",
+      "Compact, maintenance-free design",
+      "Simple set-point adjustment",
+      "Proportional flow characteristic",
+    ],
+  },
+  {
+    slug: "ari-safe-901902",
+    name: "SAFE 901902",
+    brand: "ARI Armaturen",
+    category: "Safety Valves",
+    summary:
+      "A certified spring-loaded safety valve for overpressure protection of boilers, vessels and systems.",
+    industries: ["Power & Energy", "Oil & Gas", "Chemical", "Petrochemical"],
+    specifications: specifications(
+      ["Type", "Safety relief valve, spring-loaded, semi-nozzle"],
+      ["Nominal size", '1"x2" – 6"x10"'],
+      ["Pressure rating", "ANSI 150 / ANSI 300"],
+      ["Body material", "Cast steel (SA216 WCB) / stainless (SA351 CF8M)"],
+      ["Temperature range", "-75 °F to +800 °F"],
+      ["Approval", "ASME Code Sec. XIII, UV / NB stamp"],
+    ),
+    features: [
+      "Type-approved to ASME Code Section XIII (UV/NB stamp)",
+      "For gases, vapours and liquids",
+      "Wear-resistant seat and disc with precision guidance",
+      "Optional soft-seal disc and metal / EPDM bellows",
+      "Sizing per API 520",
+    ],
+  },
+  {
+    slug: "rotex-rtx-3-prime",
+    name: "RTX - 3 PRIME",
+    brand: "Rotex",
+    category: "Smart Positioners",
+    summary:
+      "A smart digital positioner with HART option, auto-calibration and diagnostics for precise valve control.",
+    industries: ["Oil & Gas", "Petrochemical", "Power & Energy"],
+    specifications: specifications(
+      ["Type", "Smart (digital) valve positioner"],
+      ["Input signal", "4–20 mA (HART option)"],
+      ["Operation", "Servo, with LCD display & local buttons"],
+      ["Action", "Single / double acting, rotary or linear"],
+      ["Enclosure", "Aluminium alloy / SS, IP66"],
+      ["Certification", "Explosion-proof, intrinsically safe, ATEX/IECEx, SIL"],
+    ),
+    features: [
+      "Auto-calibration using on-board LCD and buttons",
+      "Digital diagnostics and alerts",
+      "Partial-stroke test capability",
+      "Low air consumption with no dead zone",
+      "Remote-mounting option",
+    ],
+  },
+  {
+    slug: "rotex-rtx-9-ultra",
+    name: "Rtx-9-ultra",
+    brand: "Rotex",
+    category: "Smart Positioners",
+    summary:
+      "A smart digital positioner with HART 7, valve diagnostics and partial-stroke testing.",
+    industries: ["Oil & Gas", "Petrochemical", "Power & Energy"],
+    specifications: specifications(
+      ["Type", "Smart (digital) positioner, advanced diagnostics"],
+      ["Input signal", "4–20 mA / HART 7"],
+      ["Operation", "Servo, with LCD display & local buttons"],
+      ["Action", "Single / double acting, rotary or linear"],
+      ["Enclosure", "Aluminium alloy / SS, IP66"],
+      ["Certification", "Explosion-proof, intrinsically safe, ATEX/IECEx, SIL"],
+    ),
+    features: [
+      "Online and offline valve diagnostics",
+      "Partial-stroke testing (PST) for safety valves",
+      "Built-in pressure sensors",
+      "HART 7 communication",
+      "Natural-gas capability and remote mounting",
+    ],
+  },
+  {
+    slug: "ari-con-lift",
+    name: "CON-LIFT",
+    brand: "ARI Armaturen",
+    category: "Steam Traps",
+    summary:
+      "A mechanical condensate pump that removes condensate without electricity to help avoid water-logging.",
+    industries: ["Power & Energy", "Food & Beverage", "Sugar & Distillery", "Chemical"],
+    specifications: specifications(
+      ["Type", "Mechanical condensate pump (float-operated)"],
+      ["Nominal size", "DN25–80"],
+      ["Pressure rating", "PN16"],
+      ["Max. operating pressure (PS)", "Up to 14 barg"],
+      ["Temperature range (TS)", "-60 °C to +200 °C"],
+      ["Body material", "Temperature steel / stainless / SG iron"],
+    ),
+    features: [
+      "Pumps condensate without electricity",
+      "Displacement 16.5–20 litres",
+      "Stainless internals with Inconel X-750 springs",
+      "No leakage from moving external parts",
+      "For Group-2 fluids, density 0.85–1.15 kg/dm³",
+    ],
+  },
+  {
+    slug: "ari-cona-b",
+    name: "CONA B",
+    brand: "ARI Armaturen",
+    category: "Steam Traps",
+    summary:
+      "A bimetallic thermostatic steam trap for automatic condensate discharge and air venting.",
+    industries: ["Power & Energy", "Food & Beverage", "Sugar & Distillery", "Chemical"],
+    specifications: specifications(
+      ["Type", "Bimetallic (thermostatic) steam trap"],
+      ["Nominal size", 'DN15–50 / ½"–2"'],
+      ["Pressure rating", "PN40"],
+      ["Max. operating pressure (PS)", "Up to 32 barg"],
+      ["Max. inlet temperature (TS)", "Up to 400 °C"],
+      ["End connection", "Flanged / screwed / socket-weld / butt-weld"],
+    ),
+    features: [
+      "Robust, water-hammer-resistant bimetallic controller",
+      "Automatic air venting at start-up and during operation",
+      "Integrated check valve and strainer",
+      "Adjustable condensate sub-cooling",
+      "Installs in any position except cap-down",
+    ],
+  },
+  {
+    slug: "ari-cona-p",
+    name: "CONA P",
+    brand: "ARI Armaturen",
+    category: "Steam Traps",
+    summary:
+      "A float-operated pump trap that returns condensate using steam or compressed air, without electricity.",
+    industries: ["Power & Energy", "Food & Beverage", "Sugar & Distillery", "Chemical"],
+    specifications: specifications(
+      ["Type", "Float-operated pump trap (no electricity)"],
+      ["Nominal size", '1½" (DN25 / 40 / 50)'],
+      ["Pressure rating", "PN16"],
+      ["Max. operating pressure (PS)", "13 barg"],
+      ["Temperature range (TS)", "-10 °C to +200 °C"],
+      ["Body material", "SG iron (EN-JS1049)"],
+    ),
+    features: [
+      "Pumps condensate using steam or air",
+      "Adapts automatically to level and pressure conditions",
+      "Stainless internals with Inconel X-750 springs",
+      "Serviceable without disturbing pipework",
+      "For Group-2 fluids, density 0.85–1.15 kg/dm³",
+    ],
+  },
+  {
+    slug: "ari-cona-s",
+    name: "CONA S",
+    brand: "ARI Armaturen",
+    category: "Steam Traps",
+    summary:
+      "A ball-float steam trap for continuous condensate discharge and automatic air venting.",
+    industries: ["Power & Energy", "Food & Beverage", "Sugar & Distillery", "Chemical"],
+    specifications: specifications(
+      ["Type", "Ball-float steam trap with level control"],
+      ["Nominal size", 'DN15–100 / ½"–4"'],
+      ["Pressure rating", "PN16 / PN40"],
+      ["Max. operating pressure (PS)", "Up to 32 barg"],
+      ["Max. inlet temperature (TS)", "Up to 300 °C"],
+      ["End connection", "Flanged / screwed / socket-weld / butt-weld"],
+    ),
+    features: [
+      "Continuous, back-pressure-free condensate discharge",
+      "Integrated automatic air venting",
+      "Robust and resistant to water-hammer",
+      "Built-in non-return protection",
+      "Internal strainer",
+    ],
+  },
+  {
+    slug: "ari-cona-td",
+    name: "CONA TD",
+    brand: "ARI Armaturen",
+    category: "Steam Traps",
+    summary:
+      "A thermodynamic steam trap with a single-disc mechanism for dependable condensate removal.",
+    industries: ["Power & Energy", "Food & Beverage", "Sugar & Distillery", "Chemical"],
+    specifications: specifications(
+      ["Type", "Thermodynamic steam trap"],
+      ["Nominal size", 'DN15–25 / ½"–1"'],
+      ["Pressure rating", "PN40"],
+      ["Max. operating pressure (PS)", "Up to 32 barg"],
+      ["Max. inlet temperature (TS)", "Up to 400 °C"],
+      ["End connection", "Flanged / screwed / socket-weld / butt-weld"],
+    ),
+    features: [
+      "Simple, robust single-disc operation",
+      "Heat chamber buffers against weather effects",
+      "Integrated non-return protection and strainer",
+      "Replaceable controller unit",
+      "Gasket-free screwed cap for easier service",
+    ],
+  },
+  {
+    slug: "ari-y-type-strainer-23-050",
+    name: "Y-Type Strainer 23.050",
+    brand: "ARI Armaturen",
+    category: "Strainers",
+    summary:
+      "A Y-pattern strainer that filters pipeline debris to protect downstream valves and equipment.",
+    industries: ["Water & Wastewater", "Oil & Gas", "Chemical"],
+    specifications: specifications(
+      ["Type", "Y-pattern strainer"],
+      ["Nominal size", "DN15–300"],
+      ["Pressure rating", "PN6 – PN40"],
+      ["Body material", "Grey cast iron, SG iron, cast steel, stainless steel"],
+      ["Screen", "Stainless steel, 1 mm standard / 0.25 mm fine"],
+      ["End connection", "Flanged or butt-weld"],
+    ),
+    features: [
+      "Stainless-steel screen and supporting basket",
+      "Reinforced screen ring from DN50",
+      "Supporting basket fitted from DN150",
+      "Protects pumps, valves and meters from debris",
+      "Type-tested to EN ISO 15848-1 / TA-Luft",
     ],
   },
 ];
 
+export const products: Product[] = catalogueProducts.map((product) => ({
+  ...product,
+  ...categoryImages[product.category],
+}));
+
 export const productCategories = [
-  "Control Valves",
-  "Steam Traps",
-  "Safety Valves",
   "Check Valves",
-  "Strainers",
+  "Control Valves",
+  "Globe Valves",
   "Positioners",
-  "Isolation Valves",
-  "Butterfly Valves",
+  "Pressure Reducing Valves",
+  "Safety Valves",
+  "Smart Positioners",
+  "Steam Traps",
+  "Strainers",
 ];
+
+export const productBrands = ["ARI Armaturen", "Rotex"];
 
 export function getProductBySlug(slug: string) {
   return products.find((product) => product.slug === slug);
+}
+
+export function getProductCategoryHref(category: string) {
+  return `/products?category=${encodeURIComponent(category)}#top`;
+}
+
+export function getProductBrandHref(brand: string) {
+  return `/products?brand=${encodeURIComponent(brand)}#top`;
 }

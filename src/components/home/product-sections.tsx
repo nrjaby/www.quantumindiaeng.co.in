@@ -41,19 +41,14 @@ function ProductRangeCard({ item }: { item: ProductRange }) {
   return (
     <Link
       href={item.href}
-      className="group flex min-h-[230px] flex-col border-b border-steel-200 px-5 py-7 transition-colors last:border-b-0 hover:bg-[#f8fafc] sm:px-7 md:min-h-[260px] md:border-b-0 md:border-r md:last:border-r-0"
+      className="group flex min-h-[220px] flex-col border-b border-steel-200 px-5 py-6 last:border-b-0 hover:bg-paper/60 sm:px-7 md:min-h-[240px] md:border-b-0 md:border-r md:last:border-r-0"
     >
-      <div className="flex items-start justify-between gap-4">
-        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-steel-100 text-navy-900">
+      <div className="flex items-center justify-between gap-4">
+        <span className="flex h-11 w-11 items-center justify-center bg-paper text-navy-900">
           <Icon size={22} aria-hidden="true" />
         </span>
-        <span className="text-right">
-          <span className="block text-3xl font-extrabold leading-none text-navy-950">
-            {item.productCount}
-          </span>
-          <span className="mt-1 block text-[0.62rem] font-bold uppercase tracking-[0.1em] text-steel-500">
-            Products
-          </span>
+        <span className="text-right text-[0.62rem] font-bold uppercase tracking-[0.1em] text-steel-500">
+          Product range
         </span>
       </div>
       <h3 className="mt-5 text-lg font-bold text-navy-950">{item.title}</h3>
@@ -70,7 +65,7 @@ function ProductRangeCard({ item }: { item: ProductRange }) {
 export function ProductSections() {
   return (
     <>
-      <section id="products" className="scroll-mt-[62px] py-16 sm:py-[88px]">
+      <section id="products" className="scroll-mt-[72px] py-16 sm:py-[88px]">
         <div className="page-gutter mx-auto max-w-[1440px]">
           <SectionHeading
             eyebrow="Product and system overview"
@@ -102,58 +97,64 @@ export function ProductSections() {
           </div>
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {homeContent.products.map((product: FeaturedProduct) => (
-              <Link
+              <article
                 key={product.name}
-                href={product.href}
-                className="group flex min-h-[510px] flex-col overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white transition-shadow hover:shadow-lg"
+                className="flex min-h-[440px] flex-col overflow-hidden border border-steel-200 bg-white transition-shadow hover:shadow-md"
               >
-                <div className="relative aspect-[1.25] overflow-hidden bg-[#f8fafc]">
+                <Link
+                  href={product.href}
+                  aria-label={`View ${product.name}`}
+                  className="group relative block aspect-[1.2] overflow-hidden bg-paper"
+                >
                   <Image
                     src={product.image}
                     alt={product.name}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1279px) 50vw, 25vw"
-                    className="object-contain p-5 transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="object-contain p-5 transition-transform duration-300 group-hover:scale-[1.02]"
                   />
-                </div>
+                </Link>
                 <div className="flex flex-1 flex-col p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded bg-navy-950 px-2 py-1 text-[0.58rem] font-bold uppercase tracking-[0.08em] text-white">
-                      {product.brand}
-                    </span>
-                    <span className="text-[0.58rem] font-bold uppercase tracking-[0.08em] text-steel-500">
+                  <div className="flex items-center gap-2 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-steel-500">
+                    <span className="h-px w-5 bg-orange-500" aria-hidden="true" />
+                    <span>
                       {product.category}
                     </span>
                   </div>
                   <h3 className="mt-3 text-lg font-bold leading-snug text-navy-950">
-                    {product.name}
+                    <Link href={product.href} className="hover:text-orange-600">
+                      {product.name}
+                    </Link>
                   </h3>
                   <p className="mt-2 line-clamp-2 min-h-12 text-sm leading-6 text-steel-700">
                     {product.summary}
                   </p>
-                  <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-steel-100 pt-4">
-                    {product.specifications?.map((specification) => (
-                      <div key={specification.label}>
-                        <dt className="text-[0.58rem] font-bold uppercase tracking-[0.08em] text-steel-500">
-                          {specification.label}
-                        </dt>
-                        <dd className="mt-1 text-xs font-semibold text-navy-950">
-                          {specification.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <span className="mt-auto inline-flex items-center gap-2 border-t border-steel-100 pt-4 text-xs font-bold text-navy-950">
-                    Explore product <ArrowRight size={15} aria-hidden="true" />
-                  </span>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-steel-100 pt-4">
+                    <Link
+                      href={product.href}
+                      className="inline-flex items-center gap-2 text-xs font-bold text-navy-950 hover:text-orange-600"
+                    >
+                      View details <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                    <Link
+                      href="/contact#enquiry"
+                      className="text-xs font-bold text-orange-600 hover:text-navy-950"
+                    >
+                      Enquire
+                    </Link>
+                  </div>
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
+          <p className="mt-4 text-xs leading-5 text-steel-500">
+            Product examples are illustrative. Confirm availability and
+            specifications with Quantum India Engineering.
+          </p>
         </div>
       </section>
 
-      <section className="bg-[#060e1e] text-white">
+      <section className="bg-navy-950 text-white">
         <div className="page-gutter mx-auto grid max-w-[1440px] gap-8 py-14 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16 lg:py-20">
           <div>
             <span className="text-xs font-bold uppercase tracking-[0.13em] text-orange-300">

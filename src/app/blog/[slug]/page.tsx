@@ -76,7 +76,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               {paragraph}
             </p>
           ))}
-          <section className="mt-10 flex flex-col justify-between gap-5 border border-steel-200 bg-[#f8fafc] p-5 sm:flex-row sm:items-center sm:p-6">
+          <section className="mt-10 flex flex-col justify-between gap-5 border border-steel-200 bg-paper p-5 sm:flex-row sm:items-center sm:p-6">
             <div>
               <h2 className="font-bold text-navy-950">
                 Need help with a product or application?

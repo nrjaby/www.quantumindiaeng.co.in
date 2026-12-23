@@ -58,7 +58,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#f8fafc] py-12 sm:py-16">
+      <section className="bg-paper py-12 sm:py-16">
         <div className="page-gutter mx-auto grid max-w-[1440px] gap-5 md:grid-cols-2 md:gap-8">
           <article className="border border-steel-200 bg-white p-6 sm:p-8">
             <span className="eyebrow">Mission</span>
@@ -103,7 +103,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#f8fafc] py-14 sm:py-20">
+      <section className="bg-paper py-14 sm:py-20">
         <div className="page-gutter mx-auto max-w-[1440px]">
           <span className="eyebrow">What guides us</span>
           <h2 className="section-title mt-4 text-navy-950">

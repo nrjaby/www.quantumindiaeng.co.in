@@ -5,22 +5,13 @@ import { ProductCatalogue } from "@/components/products/product-catalogue";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Browse Quantum India Engineering valves and process components by category and brand.",
+    "Browse Quantum India Engineering valve and process component categories.",
 };
 
-type ProductsPageProps = {
-  searchParams: Promise<{
-    category?: string;
-    brand?: string;
-  }>;
-};
-
-export default async function ProductsPage({ searchParams }: ProductsPageProps) {
-  const filters = await searchParams;
-
+export default function ProductsPage() {
   return (
-    <main>
-      <section className="bg-[#071b3a] text-white">
+    <main id="top">
+      <section className="bg-navy-950 text-white">
         <div className="page-gutter mx-auto flex min-h-[300px] max-w-[1440px] flex-col justify-center py-14 sm:min-h-[379px]">
           <nav aria-label="Breadcrumb" className="mb-7 text-xs font-medium text-white/65">
             <ol className="flex items-center gap-2">
@@ -42,16 +33,14 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             Industrial valves and process components
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">
-            Find equipment by product family or manufacturer. Our sample
-            catalogue is organized around common industrial applications.
+            Explore product families for common industrial applications. Share
+            your operating requirements to confirm current availability and
+            technical details.
           </p>
         </div>
       </section>
 
-      <ProductCatalogue
-        initialCategory={filters.category}
-        initialBrand={filters.brand}
-      />
+      <ProductCatalogue />
     </main>
   );
 }

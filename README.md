@@ -27,7 +27,7 @@ npm audit
 ## Deployment
 
 The `Deploy to GitHub Pages` workflow builds the app as a static site and deploys
-it on pushes to `main` or when run manually from the Actions tab. In the
+it on pushes to `master` or when run manually from the Actions tab. In the
 repository settings, set **Pages → Build and deployment → Source** to **GitHub
 Actions**. The workflow accounts for GitHub Pages project-site paths
 automatically.

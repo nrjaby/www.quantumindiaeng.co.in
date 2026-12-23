@@ -4,12 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { productCategories, products } from "@/data/products";
-
-type ProductCatalogueProps = {
-  initialCategory?: string;
-  initialBrand?: string;
-};
+import { productBrands, productCategories, products } from "@/data/products";
 
 function filterButtonClasses(active: boolean) {
   return `min-h-9 rounded-full border px-4 text-xs font-semibold transition-colors ${
@@ -19,27 +14,26 @@ function filterButtonClasses(active: boolean) {
   }`;
 }
 
-export function ProductCatalogue({
-  initialCategory = "",
-  initialBrand = "",
-}: ProductCatalogueProps) {
+export function ProductCatalogue() {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState(initialCategory);
-  const [brand, setBrand] = useState(initialBrand);
-  useEffect(() => setCategory(initialCategory), [initialCategory]);
-  useEffect(() => setBrand(initialBrand), [initialBrand]);
-  const brands = useMemo(
-    () => Array.from(new Set(products.map((product) => product.brand))),
-    [],
-  );
+  const [category, setCategory] = useState("");
+  const [brand, setBrand] = useState("");
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    const requestedBrand = searchParams.get("brand")?.toLowerCase();
+
+    setCategory(searchParams.get("category") ?? "");
+    setBrand(
+      productBrands.find((item) => item.toLowerCase() === requestedBrand) ?? "",
+    );
+  }, []);
   const filteredProducts = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
 
     return products.filter((product) => {
       const matchesCategory =
         !category || product.category.toLowerCase() === category.toLowerCase();
-      const matchesBrand =
-        !brand || product.brand.toLowerCase() === brand.toLowerCase();
+      const matchesBrand = !brand || product.brand === brand;
       const matchesQuery =
         !normalizedQuery ||
         `${product.name} ${product.brand} ${product.category} ${product.summary}`
@@ -59,23 +53,10 @@ export function ProductCatalogue({
               Showing <span className="font-bold text-navy-950">{filteredProducts.length}</span>{" "}
               of {products.length} products
             </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {["All products", ...brands].map((item) => {
-                const value = item === "All products" ? "" : item;
-
-                return (
-                  <button
-                    key={item}
-                    type="button"
-                    aria-pressed={brand === value}
-                    className={filterButtonClasses(brand === value)}
-                    onClick={() => setBrand(value)}
-                  >
-                    {item}
-                  </button>
-                );
-              })}
-            </div>
+            <p className="mt-2 text-xs leading-5 text-steel-500">
+              Confirm product configuration, availability and project-specific
+              technical requirements before specifying.
+            </p>
           </div>
 
           <label className="flex min-h-11 w-full items-center gap-3 border border-steel-200 bg-white px-3 sm:max-w-xs">
@@ -91,7 +72,34 @@ export function ProductCatalogue({
           </label>
         </div>
 
-        <div className="mb-6 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-steel-500">
+        <div className="mb-6">
+          <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-steel-500">
+            <SlidersHorizontal size={14} aria-hidden="true" />
+            Filter by brand
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              aria-pressed={!brand}
+              className={filterButtonClasses(!brand)}
+              onClick={() => setBrand("")}
+            >
+              All products
+            </button>
+            {productBrands.map((item) => (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={brand === item}
+                className={filterButtonClasses(brand === item)}
+                onClick={() => setBrand(item)}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-steel-500">
           <SlidersHorizontal size={14} aria-hidden="true" />
           Filter by category
         </div>

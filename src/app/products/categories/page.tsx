@@ -8,7 +8,7 @@ import { homeContent } from "@/data/home";
 export const metadata: Metadata = {
   title: "Product Categories",
   description:
-    "Browse Quantum India Engineering product categories including valves, pumps, and instrumentation.",
+    "Browse ARI Armaturen and Rotex product categories across valves, steam traps and automation.",
 };
 
 export default function ProductCategoriesPage() {
@@ -31,7 +31,7 @@ export default function ProductCategoriesPage() {
         <div className="mb-10 max-w-2xl">
           <span className="eyebrow">Explore the range</span>
           <h2 className="section-title mt-4 text-navy-900">
-            Three core areas. One connected approach.
+            Explore all product families.
           </h2>
           <p className="mt-4 text-sm leading-7 text-steel-700">
             Product recommendations are made with operating conditions,

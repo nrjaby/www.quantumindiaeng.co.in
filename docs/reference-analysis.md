@@ -78,7 +78,11 @@ Product detail pages use a distinct two-column product presentation rather than 
 - Blog has a listing page and individual article pages.
 - Contact is a homepage enquiry section. The inspected form has required name, email, phone and requirements fields, optional company and product/category fields, and a “Send Request” action. Its submission was not tested.
 
-## Current implementation comparison
+## Pre-redesign baseline comparison
+
+The comparison below describes the implementation before the premium redesign
+phase. It is retained as a historical baseline, not a description of the
+current code.
 
 | Area | Current Quantum India Engineering implementation | Difference to address |
 | --- | --- | --- |
@@ -107,7 +111,7 @@ Both local and reference pages were opened in the browser at 1440×900 and 390×
 
 These are comparison baselines, not implementation targets to copy blindly; they should be rechecked against route-specific content during visual QA.
 
-## Correction plan for approval
+## Approved correction plan
 
 1. **Design foundation and shell:** Align header height, Inter-based type scale, container widths, navy/white/gray palette, section spacing and footer proportions with the measured reference. Keep Quantum India Engineering's logo, original writing and licensed imagery.
 2. **Homepage:** Reorder and rebuild the existing reusable sections to follow the reference's sequence and density. Replace the generic hero composition with a licensed/authorized industrial-process image treatment; retain Quantum India Engineering content.
@@ -117,3 +121,31 @@ These are comparison baselines, not implementation targets to copy blindly; they
 6. **Visual QA:** For each implemented route, compare local and reference at matching 1440×900 and 390×844 viewports; correct header, hero, section order, image proportions, spacing, cards and footer. Then run the existing typecheck/build and verify navigation, filters, downloads and mobile menu.
 
 This document records the pre-implementation baseline. Implementation began after approval of the correction plan; subsequent product imagery uses locally stored Pexels-licensed stock photographs rather than VALVER assets. The product content and images are illustrative and are not manufacturer-specific documentation.
+
+## Phase-one implementation update
+
+The first redesign phase updates the shared design foundation, navigation,
+homepage, footer and manufacturer-information page. It retains Quantum India
+Engineering branding and uses original copy; reference assets are not reused.
+
+- Design tokens now use the requested navy, orange, off-white, white and
+  charcoal palette. Manrope is used for headings and Inter for body text.
+- The desktop header is 72px tall with a Products mega-menu, Resources dropdown
+  and quote CTA. The mobile navigation closes after selection. The header's
+  desktop-only quote CTA is hidden below the desktop breakpoint.
+- The homepage now presents the hero, company introduction, product families,
+  featured catalogue examples, industries, engineering advantages, expertise,
+  manufacturer-information note, articles and enquiry form in that order.
+- Unverified company statistics, testimonials and manufacturer names were
+  removed. Product examples remain clearly identified as indicative; exact
+  configuration, availability and technical details require confirmation.
+- The footer contains product-category links and the supplied Quantum India
+  Engineering address, phone number and email.
+- Browser verification covered the homepage at 1440px and 390px, mobile
+  navigation at 390px, layout overflow at 390px and 360px, product-category
+  dropdown navigation, the contact route and a product-detail refresh. No
+  horizontal overflow was observed after correcting the mobile header CTA.
+
+Further page-specific visual refinement remains planned for the catalogue and
+other interior routes. The frontend contact form still opens the visitor's
+default email application; it does not submit to a server.
