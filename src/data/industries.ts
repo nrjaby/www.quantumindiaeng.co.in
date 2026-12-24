@@ -12,13 +12,13 @@ const image = (photoId: string, width = 1200) =>
 
 export const industries: Industry[] = [
   {
-    slug: "oil-gas",
-    name: "Oil & gas",
+    slug: "textile",
+    name: "Textile",
     description:
-      "Flow equipment for processing, storage and transfer systems with demanding pressure and material requirements.",
+      "Steam and flow-control support for process heating, finishing and utility services.",
     image: image("photo-1516937941344-00b4e0337589"),
-    applications: ["Refinery utilities", "Pipelines", "Process skids"],
-    solutions: ["Isolation valves", "Control valves", "Pressure protection"],
+    applications: ["Process heating", "Dyeing and finishing", "Utility distribution"],
+    solutions: ["Steam traps", "Control valves", "Pressure reducing valves"],
   },
   {
     slug: "power-energy",
@@ -48,22 +48,22 @@ export const industries: Industry[] = [
     solutions: ["Steam traps", "Control valves", "Isolation valves"],
   },
   {
-    slug: "chemical",
-    name: "Chemical",
+    slug: "packaging",
+    name: "Packaging",
     description:
-      "Material and valve options selected around process media, pressure and temperature.",
+      "Steam and flow-control support for production utilities and packaging operations.",
     image: image("photo-1567789884554-0b844b597180"),
-    applications: ["Batch processing", "Reaction lines", "Solvent handling"],
-    solutions: ["Control valves", "Check valves", "Strainers"],
+    applications: ["Process utilities", "Heating services", "Compressed-air systems"],
+    solutions: ["Control valves", "Steam traps", "Pressure reducing valves"],
   },
   {
-    slug: "water-wastewater",
-    name: "Water & wastewater",
+    slug: "rubber-tyre",
+    name: "Rubber & tyre",
     description:
-      "Isolation and control products for treatment plants, utility networks and distribution.",
+      "Steam and flow-control support for mixing, curing and production utility systems.",
     image: image("photo-1530053969600-caed2596d242"),
-    applications: ["Treatment plants", "Pumping stations", "Distribution"],
-    solutions: ["Butterfly valves", "Check valves", "Strainers"],
+    applications: ["Mixing operations", "Curing processes", "Production utilities"],
+    solutions: ["Steam traps", "Control valves", "Pressure reducing valves"],
   },
 ];
 

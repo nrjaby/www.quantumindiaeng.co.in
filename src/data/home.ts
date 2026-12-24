@@ -128,10 +128,10 @@ export const homeContent = {
     })) satisfies FeaturedProduct[],
   industries: [
     {
-      title: "Oil & gas",
-      description: "Equipment for upstream, midstream and downstream duties.",
+      title: "Textile",
+      description: "Steam and flow support for process heating and utility services.",
       image: unsplash("photo-1567789884554-0b844b597180", 1000),
-      href: "/industries/oil-gas",
+      href: "/industries/textile",
     },
     {
       title: "Power & energy",
@@ -152,16 +152,16 @@ export const homeContent = {
       href: "/industries/food-beverage",
     },
     {
-      title: "Chemical",
-      description: "Materials and valve options selected for process media.",
+      title: "Packaging",
+      description: "Flow solutions for production utilities and packaging operations.",
       image: unsplash("photo-1581091226825-a6a2a5aee158", 1000),
-      href: "/industries/chemical",
+      href: "/industries/packaging",
     },
     {
-      title: "Water & wastewater",
-      description: "Isolation and control for treatment and distribution networks.",
+      title: "Rubber & tyre",
+      description: "Steam and flow support for mixing, curing and utility systems.",
       image: unsplash("photo-1530053969600-caed2596d242", 1000),
-      href: "/industries/water-wastewater",
+      href: "/industries/rubber-tyre",
     },
   ] satisfies ImageCard[],
   partners: [],

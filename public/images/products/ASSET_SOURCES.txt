@@ -29,4 +29,30 @@ User-provided product illustrations
 - actuated-control-valve-cutaway.jpg
 - steam-trap-cutaway.jpg
 - y-strainer-cutaway.jpg
+- ari-checko-d-cutaway.jpg
+- ari-checko-v-cutaway.jpg
+- ari-cona-td-cutaway.jpg
+- ari-cona-s-cutaway.jpg
+- ari-faba-plus-ansi-cutaway.jpg
+- ari-preso-cutaway.jpg
+- ari-safe-901902-cutaway.jpg
+- ari-stevi-pro-470-471-ansi-cutaway.jpg
+- ari-stevi-smart-440-441-cutaway.jpg
+- ari-stevi-smart-450-451.jpg
+- ari-stevi-vario-448-449-cutaway.jpg
+- ari-y-type-strainer-23-050-cutaway.jpg
   Source: images supplied in the project conversation.
+
+Reference product images reused with the user's permission
+
+- ari-predu.webp
+- ari-con-lift.webp
+- ari-cona-b.webp
+- ari-cona-p.webp
+- rotex-rtx-3-prime.webp
+- rotex-rtx-1000-e-l-exd-ptr-explosion-proof.webp
+- rotex-rtx-1000-l-weather-proof.webp
+- rotex-rtx-1000-r-weather-proof.webp
+- rotex-rtx-1200-l-exd-ptr-weather-proof.webp
+- rotex-rtx-9-ultra.webp
+  Source: https://valver.co.in/

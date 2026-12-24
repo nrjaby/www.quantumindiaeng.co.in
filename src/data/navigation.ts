@@ -57,11 +57,12 @@ export const productMenuGroups = [
   {
     title: "By industry",
     links: [
-      { label: "Oil & gas", href: "/industries/oil-gas" },
+      { label: "Textile", href: "/industries/textile" },
       { label: "Power & energy", href: "/industries/power-energy" },
       { label: "Pharmaceutical", href: "/industries/pharmaceutical" },
       { label: "Food & beverage", href: "/industries/food-beverage" },
-      { label: "Chemical", href: "/industries/chemical" },
+      { label: "Packaging", href: "/industries/packaging" },
+      { label: "Rubber & tyre", href: "/industries/rubber-tyre" },
     ],
   },
   {

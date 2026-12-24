@@ -72,12 +72,10 @@ const availableCategories = productCategories.filter((category) =>
   products.some((product) => product.category === category),
 );
 
-const brandTabs = [
-  { label: "Quantum", value: "Quantum India Engineering" },
-  ...availableBrands.map((brand) => ({ label: brand, value: brand })),
-].map((brand) => ({
-  ...brand,
-  count: products.filter((product) => product.brand === brand.value).length,
+const brandTabs = availableBrands.map((brand) => ({
+  label: brand,
+  value: brand,
+  count: products.filter((product) => product.brand === brand).length,
 }));
 
 const filterFields: FilterField[] = [

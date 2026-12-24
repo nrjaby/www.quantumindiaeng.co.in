@@ -81,6 +81,142 @@ const categoryImages: Record<
   },
 };
 
+const productImages: Record<
+  string,
+  Pick<Product, "image" | "imageAlt" | "imageFit">
+> = {
+  "ari-ari-checko-d": {
+    image: withPublicBasePath("/images/products/ari-checko-d-cutaway.jpg"),
+    imageAlt: "Cutaway illustration of an ARI-CHECKO D wafer check valve",
+    imageFit: "contain",
+  },
+  "ari-ari-checko-v": {
+    image: withPublicBasePath("/images/products/ari-checko-v-cutaway.jpg"),
+    imageAlt: "Cutaway illustration of an ARI-CHECKO V non-return valve",
+    imageFit: "contain",
+  },
+  "ari-ari-faba-plus-ansi": {
+    image: withPublicBasePath(
+      "/images/products/ari-faba-plus-ansi-cutaway.jpg",
+    ),
+    imageAlt: "Cutaway illustration of an ARI-FABA Plus ANSI globe valve",
+    imageFit: "contain",
+  },
+  "ari-ari-stevi-pro-470-471-ansi": {
+    image: withPublicBasePath(
+      "/images/products/ari-stevi-pro-470-471-ansi-cutaway.jpg",
+    ),
+    imageAlt: "Cutaway illustration of an ARI-STEVI Pro 470-471 ANSI control valve",
+    imageFit: "contain",
+  },
+  "ari-ari-stevi-smart-440-441": {
+    image: withPublicBasePath(
+      "/images/products/ari-stevi-smart-440-441-cutaway.jpg",
+    ),
+    imageAlt: "Cutaway illustration of an ARI-STEVI Smart 440-441 control valve",
+    imageFit: "contain",
+  },
+  "ari-ari-stevi-smart-450-451": {
+    image: withPublicBasePath(
+      "/images/products/ari-stevi-smart-450-451.jpg",
+    ),
+    imageAlt: "ARI-STEVI Smart 450-451 control valves with electric and pneumatic actuators",
+    imageFit: "contain",
+  },
+  "ari-ari-stevi-vario-448-449": {
+    image: withPublicBasePath(
+      "/images/products/ari-stevi-vario-448-449-cutaway.jpg",
+    ),
+    imageAlt: "Cutaway illustration of an ARI-STEVI Vario 448-449 control valve",
+    imageFit: "contain",
+  },
+  "ari-ari-preso": {
+    image: withPublicBasePath("/images/products/ari-preso-cutaway.jpg"),
+    imageAlt: "Cutaway illustration of an ARI-Preso pressure reducing valve",
+    imageFit: "contain",
+  },
+  "ari-ari-predu": {
+    image: withPublicBasePath("/images/products/ari-predu.webp"),
+    imageAlt: "ARI-PREDU pressure reducing valve",
+    imageFit: "contain",
+  },
+  "ari-cona-td": {
+    image: withPublicBasePath("/images/products/ari-cona-td-cutaway.jpg"),
+    imageAlt: "Cutaway illustration of an ARI CONA TD thermodynamic steam trap",
+    imageFit: "contain",
+  },
+  "ari-cona-s": {
+    image: withPublicBasePath("/images/products/ari-cona-s-cutaway.jpg"),
+    imageAlt: "Cutaway illustration of an ARI CONA S steam trap",
+    imageFit: "contain",
+  },
+  "ari-con-lift": {
+    image: withPublicBasePath("/images/products/ari-con-lift.webp"),
+    imageAlt: "ARI CON-LIFT mechanical condensate pump",
+    imageFit: "contain",
+  },
+  "ari-cona-b": {
+    image: withPublicBasePath("/images/products/ari-cona-b.webp"),
+    imageAlt: "ARI CONA B bimetallic steam trap",
+    imageFit: "contain",
+  },
+  "ari-cona-p": {
+    image: withPublicBasePath("/images/products/ari-cona-p.webp"),
+    imageAlt: "ARI CONA P pump trap",
+    imageFit: "contain",
+  },
+  "ari-safe-901902": {
+    image: withPublicBasePath("/images/products/ari-safe-901902-cutaway.jpg"),
+    imageAlt: "Cutaway illustration of an ARI SAFE 901902 safety valve",
+    imageFit: "contain",
+  },
+  "ari-y-type-strainer-23-050": {
+    image: withPublicBasePath(
+      "/images/products/ari-y-type-strainer-23-050-cutaway.jpg",
+    ),
+    imageAlt: "Cutaway illustration of an ARI Y-Type Strainer 23.050",
+    imageFit: "contain",
+  },
+  "rotex-rtx-3-prime": {
+    image: withPublicBasePath("/images/products/rotex-rtx-3-prime.webp"),
+    imageAlt: "Rotex RTX 3 Prime smart valve positioner",
+    imageFit: "contain",
+  },
+  "rotex-rtx-1000-e-l-exd-ptr-explosion-proof": {
+    image: withPublicBasePath(
+      "/images/products/rotex-rtx-1000-e-l-exd-ptr-explosion-proof.webp",
+    ),
+    imageAlt: "Rotex RTX 1000 E-L EXD PTR explosion-proof valve positioner",
+    imageFit: "contain",
+  },
+  "rotex-rtx-1000-l-weather-proof": {
+    image: withPublicBasePath(
+      "/images/products/rotex-rtx-1000-l-weather-proof.webp",
+    ),
+    imageAlt: "Rotex RTX 1000 L weather-proof valve positioner",
+    imageFit: "contain",
+  },
+  "rotex-rtx-1000-r-weather-proof": {
+    image: withPublicBasePath(
+      "/images/products/rotex-rtx-1000-r-weather-proof.webp",
+    ),
+    imageAlt: "Rotex RTX 1000 R weather-proof valve positioner",
+    imageFit: "contain",
+  },
+  "rotex-rtx-1200-l-exd-ptr-weather-proof": {
+    image: withPublicBasePath(
+      "/images/products/rotex-rtx-1200-l-exd-ptr-weather-proof.webp",
+    ),
+    imageAlt: "Rotex RTX 1200 L EXD PTR weather-proof valve positioner",
+    imageFit: "contain",
+  },
+  "rotex-rtx-9-ultra": {
+    image: withPublicBasePath("/images/products/rotex-rtx-9-ultra.webp"),
+    imageAlt: "Rotex RTX 9 Ultra smart valve positioner",
+    imageFit: "contain",
+  },
+};
+
 const catalogueProducts: Omit<
   Product,
   "image" | "imageAlt" | "imageFit"
@@ -92,7 +228,7 @@ const catalogueProducts: Omit<
     category: "Check Valves",
     summary:
       "A compact wafer-style check valve that prevents reverse flow and helps protect pumps and equipment.",
-    industries: ["Water & Wastewater", "Oil & Gas", "Power & Energy"],
+    industries: ["Power & Energy"],
     specifications: specifications(
       ["Type", "Disc check valve, wafer / clamping version"],
       ["Nominal size", "DN15–200"],
@@ -115,7 +251,7 @@ const catalogueProducts: Omit<
     category: "Check Valves",
     summary:
       "A non-return valve available in straight-through, angle and Y-pattern forms to prevent backflow.",
-    industries: ["Water & Wastewater", "Oil & Gas", "Power & Energy"],
+    industries: ["Power & Energy"],
     specifications: specifications(
       ["Type", "Check valve, straight-through / angle / Y-pattern"],
       ["Nominal size", "DN15–500"],
@@ -139,7 +275,7 @@ const catalogueProducts: Omit<
     category: "Control Valves",
     summary:
       "A two-way control valve for modulating flow, pressure and temperature in process lines.",
-    industries: ["Power & Energy", "Chemical", "Oil & Gas", "Pharmaceutical"],
+    industries: ["Power & Energy", "Pharmaceutical"],
     specifications: specifications(
       ["Type", "Control valve, straight-through (2-way)"],
       ["Nominal size", "DN15–250"],
@@ -162,7 +298,7 @@ const catalogueProducts: Omit<
     category: "Control Valves",
     summary:
       "A three-way mixing or diverting control valve for modulating process flow.",
-    industries: ["Power & Energy", "Chemical", "Oil & Gas", "Pharmaceutical"],
+    industries: ["Power & Energy", "Pharmaceutical"],
     specifications: specifications(
       ["Type", "Control valve, 3-way (mixing / diverting)"],
       ["Nominal size", "DN15–150"],
@@ -185,7 +321,7 @@ const catalogueProducts: Omit<
     category: "Control Valves",
     summary:
       "A pneumatic control valve for precise modulation of flow, pressure and temperature.",
-    industries: ["Power & Energy", "Chemical", "Oil & Gas", "Pharmaceutical"],
+    industries: ["Power & Energy", "Pharmaceutical"],
     specifications: specifications(
       ["Type", "Control valve, straight-through, blow-out-proof stem"],
       ["Nominal size", 'DN25–200 / NPS 1"–8"'],
@@ -208,7 +344,7 @@ const catalogueProducts: Omit<
     category: "Control Valves",
     summary:
       "A control valve with a replaceable seat for stable flow regulation in process applications.",
-    industries: ["Power & Energy", "Chemical", "Oil & Gas", "Pharmaceutical"],
+    industries: ["Power & Energy", "Pharmaceutical"],
     specifications: specifications(
       ["Type", "Control valve, straight-through, screwed seat ring"],
       ["Nominal size", 'DN15–100 / NPS ½"–4"'],
@@ -232,7 +368,7 @@ const catalogueProducts: Omit<
     category: "Globe Valves",
     summary:
       "A bellows-sealed globe valve for shut-off and throttling in steam, water and process media.",
-    industries: ["Power & Energy", "Chemical", "Oil & Gas"],
+    industries: ["Power & Energy"],
     specifications: specifications(
       ["Type", "Stop (globe) valve, bellows-sealed"],
       ["Nominal size", "DN15–250"],
@@ -256,7 +392,7 @@ const catalogueProducts: Omit<
     category: "Positioners",
     summary:
       "An electro-pneumatic positioner with transmitter feedback for repeatable actuator positioning.",
-    industries: ["Oil & Gas", "Chemical", "Power & Energy"],
+    industries: ["Power & Energy"],
     specifications: specifications(
       ["Type", "Electro-pneumatic positioner with position transmitter"],
       ["Input signal", "4–20 mA"],
@@ -280,7 +416,7 @@ const catalogueProducts: Omit<
     category: "Positioners",
     summary:
       "An electro-pneumatic positioner for accurate, repeatable control of linear actuators.",
-    industries: ["Oil & Gas", "Chemical", "Power & Energy"],
+    industries: ["Power & Energy"],
     specifications: specifications(
       ["Type", "Electro-pneumatic valve positioner"],
       ["Input signal", "4–20 mA"],
@@ -304,7 +440,7 @@ const catalogueProducts: Omit<
     category: "Positioners",
     summary:
       "An electro-pneumatic positioner designed for precise control of rotary actuators.",
-    industries: ["Oil & Gas", "Chemical", "Power & Energy"],
+    industries: ["Power & Energy"],
     specifications: specifications(
       ["Type", "Electro-pneumatic valve positioner, rotary"],
       ["Input signal", "4–20 mA"],
@@ -328,7 +464,7 @@ const catalogueProducts: Omit<
     category: "Positioners",
     summary:
       "A pneumatic positioner with transmitter feedback for accurate linear actuator positioning.",
-    industries: ["Oil & Gas", "Chemical", "Power & Energy"],
+    industries: ["Power & Energy"],
     specifications: specifications(
       ["Type", "Pneumatic valve positioner with position transmitter"],
       ["Input signal", "0.2–1.0 bar (3–15 psi)"],
@@ -400,7 +536,7 @@ const catalogueProducts: Omit<
     category: "Safety Valves",
     summary:
       "A certified spring-loaded safety valve for overpressure protection of boilers, vessels and systems.",
-    industries: ["Power & Energy", "Oil & Gas", "Chemical", "Petrochemical"],
+    industries: ["Power & Energy", "Petrochemical"],
     specifications: specifications(
       ["Type", "Safety relief valve, spring-loaded, semi-nozzle"],
       ["Nominal size", '1"x2" – 6"x10"'],
@@ -424,7 +560,7 @@ const catalogueProducts: Omit<
     category: "Smart Positioners",
     summary:
       "A smart digital positioner with HART option, auto-calibration and diagnostics for precise valve control.",
-    industries: ["Oil & Gas", "Petrochemical", "Power & Energy"],
+    industries: ["Petrochemical", "Power & Energy"],
     specifications: specifications(
       ["Type", "Smart (digital) valve positioner"],
       ["Input signal", "4–20 mA (HART option)"],
@@ -448,7 +584,7 @@ const catalogueProducts: Omit<
     category: "Smart Positioners",
     summary:
       "A smart digital positioner with HART 7, valve diagnostics and partial-stroke testing.",
-    industries: ["Oil & Gas", "Petrochemical", "Power & Energy"],
+    industries: ["Petrochemical", "Power & Energy"],
     specifications: specifications(
       ["Type", "Smart (digital) positioner, advanced diagnostics"],
       ["Input signal", "4–20 mA / HART 7"],
@@ -472,7 +608,7 @@ const catalogueProducts: Omit<
     category: "Steam Traps",
     summary:
       "A mechanical condensate pump that removes condensate without electricity to help avoid water-logging.",
-    industries: ["Power & Energy", "Food & Beverage", "Sugar & Distillery", "Chemical"],
+    industries: ["Power & Energy", "Food & Beverage", "Sugar & Distillery"],
     specifications: specifications(
       ["Type", "Mechanical condensate pump (float-operated)"],
       ["Nominal size", "DN25–80"],
@@ -496,7 +632,7 @@ const catalogueProducts: Omit<
     category: "Steam Traps",
     summary:
       "A bimetallic thermostatic steam trap for automatic condensate discharge and air venting.",
-    industries: ["Power & Energy", "Food & Beverage", "Sugar & Distillery", "Chemical"],
+    industries: ["Power & Energy", "Food & Beverage", "Sugar & Distillery"],
     specifications: specifications(
       ["Type", "Bimetallic (thermostatic) steam trap"],
       ["Nominal size", 'DN15–50 / ½"–2"'],
@@ -520,7 +656,7 @@ const catalogueProducts: Omit<
     category: "Steam Traps",
     summary:
       "A float-operated pump trap that returns condensate using steam or compressed air, without electricity.",
-    industries: ["Power & Energy", "Food & Beverage", "Sugar & Distillery", "Chemical"],
+    industries: ["Power & Energy", "Food & Beverage", "Sugar & Distillery"],
     specifications: specifications(
       ["Type", "Float-operated pump trap (no electricity)"],
       ["Nominal size", '1½" (DN25 / 40 / 50)'],
@@ -544,7 +680,7 @@ const catalogueProducts: Omit<
     category: "Steam Traps",
     summary:
       "A ball-float steam trap for continuous condensate discharge and automatic air venting.",
-    industries: ["Power & Energy", "Food & Beverage", "Sugar & Distillery", "Chemical"],
+    industries: ["Power & Energy", "Food & Beverage", "Sugar & Distillery"],
     specifications: specifications(
       ["Type", "Ball-float steam trap with level control"],
       ["Nominal size", 'DN15–100 / ½"–4"'],
@@ -568,7 +704,7 @@ const catalogueProducts: Omit<
     category: "Steam Traps",
     summary:
       "A thermodynamic steam trap with a single-disc mechanism for dependable condensate removal.",
-    industries: ["Power & Energy", "Food & Beverage", "Sugar & Distillery", "Chemical"],
+    industries: ["Power & Energy", "Food & Beverage", "Sugar & Distillery"],
     specifications: specifications(
       ["Type", "Thermodynamic steam trap"],
       ["Nominal size", 'DN15–25 / ½"–1"'],
@@ -592,7 +728,7 @@ const catalogueProducts: Omit<
     category: "Strainers",
     summary:
       "A Y-pattern strainer that filters pipeline debris to protect downstream valves and equipment.",
-    industries: ["Water & Wastewater", "Oil & Gas", "Chemical"],
+    industries: [],
     specifications: specifications(
       ["Type", "Y-pattern strainer"],
       ["Nominal size", "DN15–300"],
@@ -614,6 +750,7 @@ const catalogueProducts: Omit<
 export const products: Product[] = catalogueProducts.map((product) => ({
   ...product,
   ...categoryImages[product.category],
+  ...productImages[product.slug],
 }));
 
 export const productCategories = [
