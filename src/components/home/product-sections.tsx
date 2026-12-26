@@ -126,7 +126,7 @@ export function ProductSections() {
                 >
                   <Image
                     src={product.image}
-                    alt=""
+                    alt={product.imageAlt ?? `${product.name} product image`}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1279px) 50vw, 25vw"
                     className="object-contain p-5 transition-transform duration-300 group-hover:scale-[1.02]"

@@ -7,20 +7,16 @@ import type {
 import { getProductCategoryHref, products } from "@/data/products";
 import { withPublicBasePath } from "@/lib/public-path";
 
-const unsplash = (photoId: string, width = 1200) =>
-  `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=85`;
-
 const featuredProductSlugs = [
   "ari-ari-stevi-smart-440-441",
   "ari-cona-s",
-  "rotex-rtx-3-prime",
   "ari-safe-901902",
 ];
 
 export const homeContent = {
-  heroImage: unsplash("photo-1516937941344-00b4e0337589", 2200),
-  introImage: unsplash("photo-1581092160562-40aa08e78837", 1400),
-  expertiseImage: unsplash("photo-1581092580497-e0d23cbdf1dc", 1400),
+  heroImage: withPublicBasePath("/images/site/process-plant.jpg"),
+  introImage: withPublicBasePath("/images/site/process-plant.jpg"),
+  expertiseImage: withPublicBasePath("/images/site/steam-plant.jpg"),
   productRanges: [
     {
       title: "Control valves",
@@ -39,73 +35,61 @@ export const homeContent = {
       href: getProductCategoryHref("Steam Traps"),
     },
     {
-      title: "Smart Positioners",
+      title: "Strainers",
       description:
-        "Digital positioning and feedback for responsive control loops.",
-      category: "Smart Positioners",
+        "Pipeline debris protection for valves and downstream process equipment.",
+      category: "Strainers",
       icon: "automation",
-      href: getProductCategoryHref("Smart Positioners"),
+      href: getProductCategoryHref("Strainers"),
     },
   ] satisfies ProductRange[],
   categories: [
     {
       title: "Control Valves",
       description: "Modulating equipment for flow, pressure and temperature.",
-      image: withPublicBasePath("/images/products/actuated-control-valves.jpg"),
+      image: withPublicBasePath("/images/products/ari-ari-stevi-smart-440-441.webp"),
       imageFit: "contain",
       href: getProductCategoryHref("Control Valves"),
     },
     {
       title: "Steam Traps",
       description: "Components that support reliable process heating.",
-      image: withPublicBasePath("/images/products/steam-trap-cutaway.jpg"),
+      image: withPublicBasePath("/images/products/ari-cona-s.webp"),
       imageFit: "contain",
       href: getProductCategoryHref("Steam Traps"),
     },
     {
       title: "Safety Valves",
       description: "Pressure protection for critical operating conditions.",
-      image: withPublicBasePath("/images/products/safety-valve-cutaway.jpg"),
+      image: withPublicBasePath("/images/products/ari-safe-901902.webp"),
       imageFit: "contain",
       href: getProductCategoryHref("Safety Valves"),
     },
     {
       title: "Check Valves",
       description: "Non-return protection for pumps and process equipment.",
-      image: withPublicBasePath("/images/products/industrial-valves.jpg"),
+      image: withPublicBasePath("/images/products/ari-ari-checko-d.webp"),
+      imageFit: "contain",
       href: getProductCategoryHref("Check Valves"),
-    },
-    {
-      title: "Smart Positioners",
-      description: "Positioning and feedback for responsive control loops.",
-      image: withPublicBasePath("/images/products/pressure-gauges.jpg"),
-      href: getProductCategoryHref("Smart Positioners"),
     },
     {
       title: "Strainers",
       description: "Pipeline debris protection for downstream equipment.",
-      image: withPublicBasePath("/images/products/strainer-cutaway.jpg"),
+      image: withPublicBasePath("/images/products/ari-y-type-strainer-23-050.webp"),
       imageFit: "contain",
       href: getProductCategoryHref("Strainers"),
     },
     {
       title: "Globe Valves",
       description: "Shut-off and throttling for steam and process media.",
-      image: withPublicBasePath("/images/products/globe-valve-cutaway.jpg"),
+      image: withPublicBasePath("/images/products/ari-ari-faba-plus-ansi.webp"),
       imageFit: "contain",
       href: getProductCategoryHref("Globe Valves"),
     },
     {
-      title: "Positioners",
-      description: "Electro-pneumatic positioning for control valves.",
-      image: withPublicBasePath("/images/products/actuated-control-valves.jpg"),
-      imageFit: "contain",
-      href: getProductCategoryHref("Positioners"),
-    },
-    {
       title: "Pressure Reducing Valves",
       description: "Pressure regulation for steam, water and gas systems.",
-      image: withPublicBasePath("/images/products/pneumatic-control-valve-cutaway.jpg"),
+      image: withPublicBasePath("/images/products/ari-ari-predu.webp"),
       imageFit: "contain",
       href: getProductCategoryHref("Pressure Reducing Valves"),
     },
@@ -122,6 +106,7 @@ export const homeContent = {
       brand: product.brand,
       category: product.category,
       image: product.image,
+      imageAlt: product.imageAlt,
       href: `/products/${product.slug}`,
       summary: product.summary,
       specifications: product.specifications.slice(0, 2),
@@ -130,37 +115,37 @@ export const homeContent = {
     {
       title: "Textile",
       description: "Steam and flow support for process heating and utility services.",
-      image: unsplash("photo-1567789884554-0b844b597180", 1000),
+      image: withPublicBasePath("/images/industries/textile.jpg"),
       href: "/industries/textile",
     },
     {
       title: "Power & energy",
       description: "Dependable flow components for utility and generation systems.",
-      image: unsplash("photo-1473341304170-971dccb5ac1e", 1000),
+      image: withPublicBasePath("/images/industries/power_energy.jpg"),
       href: "/industries/power-energy",
     },
     {
       title: "Pharmaceutical",
       description: "Process equipment selected for controlled production environments.",
-      image: unsplash("photo-1581092160607-ee22621dd758", 1000),
+      image: withPublicBasePath("/images/industries/pharmaceutical.jpg"),
       href: "/industries/pharmaceutical",
     },
     {
       title: "Food & beverage",
       description: "Flow solutions for hygienic production and utility systems.",
-      image: withPublicBasePath("/images/products/industrial-machine-valves.jpg"),
+      image: withPublicBasePath("/images/industries/food_beverage.jpg"),
       href: "/industries/food-beverage",
     },
     {
       title: "Packaging",
       description: "Flow solutions for production utilities and packaging operations.",
-      image: unsplash("photo-1581091226825-a6a2a5aee158", 1000),
+      image: withPublicBasePath("/images/industries/packaging.jpg"),
       href: "/industries/packaging",
     },
     {
       title: "Rubber & tyre",
       description: "Steam and flow support for mixing, curing and utility systems.",
-      image: unsplash("photo-1530053969600-caed2596d242", 1000),
+      image: withPublicBasePath("/images/industries/rubber_tyre.jpg"),
       href: "/industries/rubber-tyre",
     },
   ] satisfies ImageCard[],

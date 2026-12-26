@@ -1,3 +1,5 @@
+import { withPublicBasePath } from "@/lib/public-path";
+
 export type Article = {
   slug: string;
   title: string;
@@ -8,16 +10,13 @@ export type Article = {
   paragraphs: string[];
 };
 
-const image = (photoId: string, width = 1400) =>
-  `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=85`;
-
 export const articles: Article[] = [
   {
     slug: "selecting-process-valves",
     title: "Selecting a valve for demanding process conditions",
     category: "Engineering",
     date: "May 16, 2025",
-    image: image("photo-1581092160562-40aa08e78837"),
+    image: withPublicBasePath("/images/site/process-plant.jpg"),
     excerpt:
       "A practical checklist for matching valve design and materials to the operating conditions in your process.",
     paragraphs: [
@@ -31,7 +30,7 @@ export const articles: Article[] = [
     title: "Practical steps for longer pump service life",
     category: "Maintenance",
     date: "April 28, 2025",
-    image: image("photo-1581092580497-e0d23cbdf1dc"),
+    image: withPublicBasePath("/images/assembly/control-valve-detail-qc.jpg"),
     excerpt:
       "Routine checks and operating observations that help maintenance teams protect pump performance.",
     paragraphs: [
@@ -45,7 +44,7 @@ export const articles: Article[] = [
     title: "Improving reliability in industrial utility systems",
     category: "Operations",
     date: "April 02, 2025",
-    image: image("photo-1516937941344-00b4e0337589"),
+    image: withPublicBasePath("/images/site/steam-plant.jpg"),
     excerpt:
       "How clear operating data and a system-wide view can improve utility reliability.",
     paragraphs: [

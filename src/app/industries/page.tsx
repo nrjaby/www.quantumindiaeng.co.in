@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { LightPageHero } from "@/components/common/page-hero";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { industries } from "@/data/industries";
-import { homeContent } from "@/data/home";
 
 export const metadata: Metadata = {
   title: "Industries",
@@ -15,16 +13,29 @@ export const metadata: Metadata = {
 export default function IndustriesPage() {
   return (
     <main>
-      <LightPageHero
-        eyebrow="Industries"
-        title="Product support for process and utility applications."
-        description="Explore the industry areas and process applications represented in our current website content. Product selection depends on the operating conditions and project requirements."
-        image={homeContent.expertiseImage}
-        imageAlt="Industrial equipment in a process environment"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Industries" }]}
-      />
+      <section className="bg-white">
+        <div className="page-gutter mx-auto max-w-[1440px] pt-7 sm:pt-8">
+          <nav aria-label="Breadcrumb" className="text-xs text-steel-500">
+            <ol className="flex items-center gap-2">
+              <li><Link href="/" className="hover:text-orange-600">Home</Link></li>
+              <li aria-hidden="true"><ChevronRight size={13} /></li>
+              <li aria-current="page" className="text-navy-950">Industries</li>
+            </ol>
+          </nav>
+          <div className="max-w-3xl py-10 sm:py-12">
+            <span className="eyebrow">Industries</span>
+            <h1 className="mt-4 text-[clamp(2.25rem,4vw,3.25rem)] font-extrabold leading-[1.12] tracking-[-0.045em] text-navy-950">
+              Product support for process and utility applications.
+            </h1>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-steel-700 sm:text-lg sm:leading-8">
+              Explore the industry areas represented in our product catalogue.
+              Selection depends on the operating conditions and project requirements.
+            </p>
+          </div>
+        </div>
+      </section>
 
-      <section className="page-gutter py-12 sm:py-16">
+      <section className="page-gutter pb-14 pt-10 sm:pb-20 sm:pt-12">
         <div className="mx-auto max-w-[1440px]">
           <div className="mb-7 max-w-2xl">
             <span className="eyebrow">Industry applications</span>
@@ -43,7 +54,7 @@ export default function IndustriesPage() {
               <li key={industry.slug}>
                 <Link
                   href={`/industries/${industry.slug}`}
-                  className="group flex h-full flex-col overflow-hidden border border-steel-200 bg-white transition-shadow hover:shadow-md"
+                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-steel-200 bg-white transition-all hover:-translate-y-0.5 hover:border-navy-950/25 hover:shadow-md"
                 >
                   <div className="relative aspect-[1.6] overflow-hidden bg-paper">
                     <Image
@@ -75,7 +86,7 @@ export default function IndustriesPage() {
 
       <section className="bg-paper py-12 sm:py-16">
         <div className="page-gutter mx-auto max-w-[1440px]">
-          <div className="flex flex-col gap-5 border border-steel-200 bg-white p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-5 rounded-lg border border-steel-200 bg-gradient-to-r from-navy-950/[0.06] to-navy-950/[0.02] p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
               <span className="eyebrow">Application enquiry</span>
               <h2 className="mt-3 text-2xl font-bold text-navy-950">

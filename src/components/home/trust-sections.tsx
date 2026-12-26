@@ -8,6 +8,7 @@ import {
   Headset,
   Ruler,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { services } from "@/data/pages";
 import {
@@ -15,6 +16,7 @@ import {
   productBrands,
   products,
 } from "@/data/products";
+import { withPublicBasePath } from "@/lib/public-path";
 
 const advantages = [
   {
@@ -149,6 +151,22 @@ export function ServicesSection() {
               </Link>
             );
           })}
+          <article className="flex flex-col border border-dashed border-steel-300 bg-white p-6 sm:p-8">
+            <p className="text-[0.65rem] font-bold uppercase tracking-[0.12em] text-orange-600">
+              Distributor certificate
+            </p>
+            <div className="mt-5 flex min-h-[220px] items-center justify-center border border-steel-200 bg-paper px-6 text-center">
+              <div>
+                <p className="text-lg font-bold text-navy-950">Certificate to be provided</p>
+                <p className="mt-2 text-sm leading-6 text-steel-500">
+                  Approved ARI Armaturen distributor certificate placeholder.
+                </p>
+              </div>
+            </div>
+            <p className="mt-5 text-xs leading-5 text-steel-500">
+              No certificate or authorization claim is displayed until the client supplies approved documentation.
+            </p>
+          </article>
         </div>
       </div>
     </section>
@@ -187,15 +205,23 @@ export function PartnerSection() {
               new Set(brandProducts.map((product) => product.category)),
             );
             const description =
-              brand === "ARI Armaturen"
-                ? "Catalogue listings include steam traps, control and isolation valves, pressure regulation, safety products and strainers."
-                : "Catalogue listings include electro-pneumatic and smart valve positioners for linear and rotary control.";
+              "Catalogue listings include steam traps, control and isolation valves, pressure regulation, safety products and strainers.";
 
             return (
               <article
                 key={brand}
                 className="flex flex-col border border-steel-200 bg-white p-6 sm:p-8"
               >
+                <div className="mb-6 flex h-20 items-center border-b border-steel-100 pb-5">
+                  <Image
+                    src={withPublicBasePath("/partners/ari-logo.svg")}
+                    alt="ARI Armaturen"
+                    width={220}
+                    height={70}
+                    sizes="220px"
+                    className="h-14 w-auto object-contain"
+                  />
+                </div>
                 <p className="text-[0.65rem] font-bold uppercase tracking-[0.12em] text-orange-600">
                   {brandProducts.length} listed products
                 </p>

@@ -4,11 +4,12 @@ import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/common/page-hero";
 import { ProductCategoryGrid } from "@/components/products/product-grids";
 import { homeContent } from "@/data/home";
+import { withPublicBasePath } from "@/lib/public-path";
 
 export const metadata: Metadata = {
   title: "Product Categories",
   description:
-    "Browse ARI Armaturen and Rotex product categories across valves, steam traps and automation.",
+    "Browse ARI Armaturen product categories across valves, steam traps and automation.",
 };
 
 export default function ProductCategoriesPage() {
@@ -18,7 +19,7 @@ export default function ProductCategoriesPage() {
         eyebrow="Product categories"
         title="Find the right flow solution."
         description="Start with the equipment family that fits your system. Our team can help refine the selection to your process conditions."
-        image="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=2000&q=85"
+        image={withPublicBasePath("/images/site/boiler-house.jpg")}
         imageAlt="Industrial instrumentation and process equipment"
         breadcrumbs={[
           { label: "Home", href: "/" },

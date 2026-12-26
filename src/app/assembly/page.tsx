@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { AssemblyExamples } from "@/components/assembly-examples";
+import { withPublicBasePath } from "@/lib/public-path";
 
 export const metadata: Metadata = {
   title: "Assembly",
@@ -22,8 +23,8 @@ export default function AssemblyPage() {
     <main>
       <section className="relative isolate overflow-hidden bg-navy-950 text-white">
         <Image
-          src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=2000&q=85"
-          alt="Engineers reviewing an industrial assembly"
+          src={withPublicBasePath("/images/assembly/control-valve-batch-assembly.jpg")}
+          alt="Batch of industrial control valve assemblies"
           fill
           priority
           sizes="100vw"

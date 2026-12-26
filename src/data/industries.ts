@@ -1,3 +1,5 @@
+import { withPublicBasePath } from "@/lib/public-path";
+
 export type Industry = {
   slug: string;
   name: string;
@@ -7,16 +9,13 @@ export type Industry = {
   solutions: string[];
 };
 
-const image = (photoId: string, width = 1200) =>
-  `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=85`;
-
 export const industries: Industry[] = [
   {
     slug: "textile",
     name: "Textile",
     description:
       "Steam and flow-control support for process heating, finishing and utility services.",
-    image: image("photo-1516937941344-00b4e0337589"),
+    image: withPublicBasePath("/images/industries/textile.jpg"),
     applications: ["Process heating", "Dyeing and finishing", "Utility distribution"],
     solutions: ["Steam traps", "Control valves", "Pressure reducing valves"],
   },
@@ -25,7 +24,7 @@ export const industries: Industry[] = [
     name: "Power & energy",
     description:
       "Valve and steam-system support for generation, distribution and utility services.",
-    image: image("photo-1473341304170-971dccb5ac1e"),
+    image: withPublicBasePath("/images/industries/power_energy.jpg"),
     applications: ["Boiler houses", "Steam headers", "Cooling water"],
     solutions: ["Steam traps", "Safety valves", "Control valves"],
   },
@@ -34,7 +33,7 @@ export const industries: Industry[] = [
     name: "Pharmaceutical",
     description:
       "Process and utility components selected for controlled production and cleaning systems.",
-    image: image("photo-1581092160607-ee22621dd758"),
+    image: withPublicBasePath("/images/industries/pharmaceutical.jpg"),
     applications: ["Process utilities", "Clean steam", "CIP/SIP systems"],
     solutions: ["Control valves", "Steam traps", "Instrumentation"],
   },
@@ -43,7 +42,7 @@ export const industries: Industry[] = [
     name: "Food & beverage",
     description:
       "Flow-control products for production utilities, heating and process services.",
-    image: image("photo-1581092160562-40aa08e78837"),
+    image: withPublicBasePath("/images/industries/food_beverage.jpg"),
     applications: ["Dairy", "Breweries", "Edible oils"],
     solutions: ["Steam traps", "Control valves", "Isolation valves"],
   },
@@ -52,7 +51,7 @@ export const industries: Industry[] = [
     name: "Packaging",
     description:
       "Steam and flow-control support for production utilities and packaging operations.",
-    image: image("photo-1567789884554-0b844b597180"),
+    image: withPublicBasePath("/images/industries/packaging.jpg"),
     applications: ["Process utilities", "Heating services", "Compressed-air systems"],
     solutions: ["Control valves", "Steam traps", "Pressure reducing valves"],
   },
@@ -61,7 +60,7 @@ export const industries: Industry[] = [
     name: "Rubber & tyre",
     description:
       "Steam and flow-control support for mixing, curing and production utility systems.",
-    image: image("photo-1530053969600-caed2596d242"),
+    image: withPublicBasePath("/images/industries/rubber_tyre.jpg"),
     applications: ["Mixing operations", "Curing processes", "Production utilities"],
     solutions: ["Steam traps", "Control valves", "Pressure reducing valves"],
   },

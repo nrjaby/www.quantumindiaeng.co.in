@@ -35,18 +35,18 @@ const categoryImages: Record<
   Pick<Product, "image" | "imageAlt" | "imageFit">
 > = {
   "Check Valves": {
-    image: withPublicBasePath("/images/products/industrial-pumps.jpg"),
-    imageAlt: "Industrial pumps connected to large process pipes",
+    image: withPublicBasePath("/images/products/ari-ari-checko-d.webp"),
+    imageAlt: "ARI-CHECKO D wafer check valve",
     imageFit: "contain",
   },
   "Control Valves": {
-    image: withPublicBasePath("/images/products/pneumatic-control-valve-cutaway.jpg"),
-    imageAlt: "Cutaway illustration of a pneumatic control valve",
+    image: withPublicBasePath("/images/products/ari-ari-stevi-smart-440-441.webp"),
+    imageAlt: "ARI-STEVI Smart 440-441 control valve",
     imageFit: "contain",
   },
   "Globe Valves": {
-    image: withPublicBasePath("/images/products/globe-valve-cutaway.jpg"),
-    imageAlt: "Cutaway illustration of an industrial globe valve",
+    image: withPublicBasePath("/images/products/ari-ari-faba-plus-ansi.webp"),
+    imageAlt: "ARI-FABA Plus ANSI globe valve",
     imageFit: "contain",
   },
   Positioners: {
@@ -55,13 +55,13 @@ const categoryImages: Record<
     imageFit: "contain",
   },
   "Pressure Reducing Valves": {
-    image: withPublicBasePath("/images/products/pneumatic-control-valve-cutaway.jpg"),
-    imageAlt: "Cutaway illustration of an industrial control valve",
+    image: withPublicBasePath("/images/products/ari-ari-predu.webp"),
+    imageAlt: "ARI-PREDU pressure reducing valve",
     imageFit: "contain",
   },
   "Safety Valves": {
-    image: withPublicBasePath("/images/products/safety-valve-cutaway.jpg"),
-    imageAlt: "Cutaway illustration of a spring-loaded safety valve",
+    image: withPublicBasePath("/images/products/ari-safe-901902.webp"),
+    imageAlt: "ARI SAFE 901902 safety valve",
     imageFit: "contain",
   },
   "Smart Positioners": {
@@ -70,13 +70,13 @@ const categoryImages: Record<
     imageFit: "contain",
   },
   "Steam Traps": {
-    image: withPublicBasePath("/images/products/steam-trap-cutaway.jpg"),
-    imageAlt: "Cutaway illustration showing a mechanism inside a steam trap",
+    image: withPublicBasePath("/images/products/ari-cona-s.webp"),
+    imageAlt: "ARI CONA S steam trap",
     imageFit: "contain",
   },
   Strainers: {
-    image: withPublicBasePath("/images/products/y-strainer-cutaway.jpg"),
-    imageAlt: "Cutaway illustration of a Y-pattern strainer and screen",
+    image: withPublicBasePath("/images/products/ari-y-type-strainer-23-050.webp"),
+    imageAlt: "ARI Y-Type Strainer 23.050",
     imageFit: "contain",
   },
 };
@@ -86,68 +86,58 @@ const productImages: Record<
   Pick<Product, "image" | "imageAlt" | "imageFit">
 > = {
   "ari-ari-checko-d": {
-    image: withPublicBasePath("/images/products/ari-checko-d-cutaway.jpg"),
-    imageAlt: "Cutaway illustration of an ARI-CHECKO D wafer check valve",
+    image: withPublicBasePath("/images/products/ari-ari-checko-d.webp"),
+    imageAlt: "ARI-CHECKO D wafer check valve",
     imageFit: "contain",
   },
   "ari-ari-checko-v": {
-    image: withPublicBasePath("/images/products/ari-checko-v-cutaway.jpg"),
-    imageAlt: "Cutaway illustration of an ARI-CHECKO V non-return valve",
+    image: withPublicBasePath("/images/products/ari-ari-checko-v.webp"),
+    imageAlt: "ARI-CHECKO V non-return valve",
     imageFit: "contain",
   },
   "ari-ari-faba-plus-ansi": {
-    image: withPublicBasePath(
-      "/images/products/ari-faba-plus-ansi-cutaway.jpg",
-    ),
-    imageAlt: "Cutaway illustration of an ARI-FABA Plus ANSI globe valve",
+    image: withPublicBasePath("/images/products/ari-ari-faba-plus-ansi.webp"),
+    imageAlt: "ARI-FABA Plus ANSI globe valve",
     imageFit: "contain",
   },
   "ari-ari-stevi-pro-470-471-ansi": {
-    image: withPublicBasePath(
-      "/images/products/ari-stevi-pro-470-471-ansi-cutaway.jpg",
-    ),
-    imageAlt: "Cutaway illustration of an ARI-STEVI Pro 470-471 ANSI control valve",
+    image: withPublicBasePath("/images/products/ari-ari-stevi-pro-470-471-ansi.webp"),
+    imageAlt: "ARI-STEVI Pro 470-471 ANSI control valve",
     imageFit: "contain",
   },
   "ari-ari-stevi-smart-440-441": {
-    image: withPublicBasePath(
-      "/images/products/ari-stevi-smart-440-441-cutaway.jpg",
-    ),
-    imageAlt: "Cutaway illustration of an ARI-STEVI Smart 440-441 control valve",
+    image: withPublicBasePath("/images/products/ari-ari-stevi-smart-440-441.webp"),
+    imageAlt: "ARI-STEVI Smart 440-441 control valve",
     imageFit: "contain",
   },
   "ari-ari-stevi-smart-450-451": {
-    image: withPublicBasePath(
-      "/images/products/ari-stevi-smart-450-451.jpg",
-    ),
+    image: withPublicBasePath("/images/products/ari-ari-stevi-smart-450-451.webp"),
     imageAlt: "ARI-STEVI Smart 450-451 control valves with electric and pneumatic actuators",
     imageFit: "contain",
   },
   "ari-ari-stevi-vario-448-449": {
-    image: withPublicBasePath(
-      "/images/products/ari-stevi-vario-448-449-cutaway.jpg",
-    ),
-    imageAlt: "Cutaway illustration of an ARI-STEVI Vario 448-449 control valve",
+    image: withPublicBasePath("/images/products/ari-ari-stevi-vario-448-449.webp"),
+    imageAlt: "ARI-STEVI Vario 448-449 control valve",
     imageFit: "contain",
   },
   "ari-ari-preso": {
-    image: withPublicBasePath("/images/products/ari-preso-cutaway.jpg"),
-    imageAlt: "Cutaway illustration of an ARI-Preso pressure reducing valve",
+    image: withPublicBasePath("/images/products/ari-ari-preso.webp"),
+    imageAlt: "ARI-Preso pressure reducing valve",
     imageFit: "contain",
   },
   "ari-ari-predu": {
-    image: withPublicBasePath("/images/products/ari-predu.webp"),
+    image: withPublicBasePath("/images/products/ari-ari-predu.webp"),
     imageAlt: "ARI-PREDU pressure reducing valve",
     imageFit: "contain",
   },
   "ari-cona-td": {
-    image: withPublicBasePath("/images/products/ari-cona-td-cutaway.jpg"),
-    imageAlt: "Cutaway illustration of an ARI CONA TD thermodynamic steam trap",
+    image: withPublicBasePath("/images/products/ari-cona-td.webp"),
+    imageAlt: "ARI CONA TD thermodynamic steam trap",
     imageFit: "contain",
   },
   "ari-cona-s": {
-    image: withPublicBasePath("/images/products/ari-cona-s-cutaway.jpg"),
-    imageAlt: "Cutaway illustration of an ARI CONA S steam trap",
+    image: withPublicBasePath("/images/products/ari-cona-s.webp"),
+    imageAlt: "ARI CONA S steam trap",
     imageFit: "contain",
   },
   "ari-con-lift": {
@@ -166,53 +156,13 @@ const productImages: Record<
     imageFit: "contain",
   },
   "ari-safe-901902": {
-    image: withPublicBasePath("/images/products/ari-safe-901902-cutaway.jpg"),
-    imageAlt: "Cutaway illustration of an ARI SAFE 901902 safety valve",
+    image: withPublicBasePath("/images/products/ari-safe-901902.webp"),
+    imageAlt: "ARI SAFE 901902 safety valve",
     imageFit: "contain",
   },
   "ari-y-type-strainer-23-050": {
-    image: withPublicBasePath(
-      "/images/products/ari-y-type-strainer-23-050-cutaway.jpg",
-    ),
-    imageAlt: "Cutaway illustration of an ARI Y-Type Strainer 23.050",
-    imageFit: "contain",
-  },
-  "rotex-rtx-3-prime": {
-    image: withPublicBasePath("/images/products/rotex-rtx-3-prime.webp"),
-    imageAlt: "Rotex RTX 3 Prime smart valve positioner",
-    imageFit: "contain",
-  },
-  "rotex-rtx-1000-e-l-exd-ptr-explosion-proof": {
-    image: withPublicBasePath(
-      "/images/products/rotex-rtx-1000-e-l-exd-ptr-explosion-proof.webp",
-    ),
-    imageAlt: "Rotex RTX 1000 E-L EXD PTR explosion-proof valve positioner",
-    imageFit: "contain",
-  },
-  "rotex-rtx-1000-l-weather-proof": {
-    image: withPublicBasePath(
-      "/images/products/rotex-rtx-1000-l-weather-proof.webp",
-    ),
-    imageAlt: "Rotex RTX 1000 L weather-proof valve positioner",
-    imageFit: "contain",
-  },
-  "rotex-rtx-1000-r-weather-proof": {
-    image: withPublicBasePath(
-      "/images/products/rotex-rtx-1000-r-weather-proof.webp",
-    ),
-    imageAlt: "Rotex RTX 1000 R weather-proof valve positioner",
-    imageFit: "contain",
-  },
-  "rotex-rtx-1200-l-exd-ptr-weather-proof": {
-    image: withPublicBasePath(
-      "/images/products/rotex-rtx-1200-l-exd-ptr-weather-proof.webp",
-    ),
-    imageAlt: "Rotex RTX 1200 L EXD PTR weather-proof valve positioner",
-    imageFit: "contain",
-  },
-  "rotex-rtx-9-ultra": {
-    image: withPublicBasePath("/images/products/rotex-rtx-9-ultra.webp"),
-    imageAlt: "Rotex RTX 9 Ultra smart valve positioner",
+    image: withPublicBasePath("/images/products/ari-y-type-strainer-23-050.webp"),
+    imageAlt: "ARI Y-Type Strainer 23.050",
     imageFit: "contain",
   },
 };
@@ -386,102 +336,6 @@ const catalogueProducts: Omit<
     ],
   },
   {
-    slug: "rotex-rtx-1000-e-l-exd-ptr-explosion-proof",
-    name: "RTX 1000 E-L EXD PTR (Explosion Proof)",
-    brand: "Rotex",
-    category: "Positioners",
-    summary:
-      "An electro-pneumatic positioner with transmitter feedback for repeatable actuator positioning.",
-    industries: ["Power & Energy"],
-    specifications: specifications(
-      ["Type", "Electro-pneumatic positioner with position transmitter"],
-      ["Input signal", "4–20 mA"],
-      ["Feedback", "4–20 mA position transmitter (PTR)"],
-      ["Action", "Single / double acting, linear"],
-      ["Enclosure", "Aluminium alloy, IP66, Ex d (flameproof)"],
-      ["Certification", "Explosion-proof, intrinsically safe, SIL, CuTR"],
-    ),
-    features: [
-      "Built-in 4–20 mA position feedback transmitter",
-      "Flameproof (Ex d) enclosure for hazardous areas",
-      "Low air consumption and stainless internals",
-      "Long-life Rotex polymer diaphragm",
-      "Fail-safe operation on air supply failure",
-    ],
-  },
-  {
-    slug: "rotex-rtx-1000-l-weather-proof",
-    name: "RTX 1000 L (Weather Proof)",
-    brand: "Rotex",
-    category: "Positioners",
-    summary:
-      "An electro-pneumatic positioner for accurate, repeatable control of linear actuators.",
-    industries: ["Power & Energy"],
-    specifications: specifications(
-      ["Type", "Electro-pneumatic valve positioner"],
-      ["Input signal", "4–20 mA"],
-      ["Action", "Single / double acting, linear"],
-      ["Technology", "Flapper-nozzle with poppet relay"],
-      ["Enclosure", "Aluminium alloy, IP66"],
-      ["Certification", "Explosion-proof, SIL, CuTR"],
-    ),
-    features: [
-      "Low air consumption via metal spool and poppet",
-      "Stainless-steel internal moving parts",
-      "Long-life Rotex polymer diaphragm",
-      "High-temperature E/P coil",
-      "Fail-safe operation on air supply failure",
-    ],
-  },
-  {
-    slug: "rotex-rtx-1000-r-weather-proof",
-    name: "RTX 1000 R (Weather Proof)",
-    brand: "Rotex",
-    category: "Positioners",
-    summary:
-      "An electro-pneumatic positioner designed for precise control of rotary actuators.",
-    industries: ["Power & Energy"],
-    specifications: specifications(
-      ["Type", "Electro-pneumatic valve positioner, rotary"],
-      ["Input signal", "4–20 mA"],
-      ["Action", "Single / double acting, rotary"],
-      ["Technology", "Flapper-nozzle with poppet relay"],
-      ["Enclosure", "Aluminium alloy, IP66"],
-      ["Certification", "Explosion-proof, SIL, CuTR"],
-    ),
-    features: [
-      "Optimised for rotary (part-turn) actuators",
-      "Low air consumption via metal spool and poppet",
-      "Stainless-steel internal moving parts",
-      "Long-life Rotex polymer diaphragm",
-      "Fail-safe operation on air supply failure",
-    ],
-  },
-  {
-    slug: "rotex-rtx-1200-l-exd-ptr-weather-proof",
-    name: "RTX 1200 L + EXD PTR (Weather Proof)",
-    brand: "Rotex",
-    category: "Positioners",
-    summary:
-      "A pneumatic positioner with transmitter feedback for accurate linear actuator positioning.",
-    industries: ["Power & Energy"],
-    specifications: specifications(
-      ["Type", "Pneumatic valve positioner with position transmitter"],
-      ["Input signal", "0.2–1.0 bar (3–15 psi)"],
-      ["Feedback", "4–20 mA position transmitter (PTR)"],
-      ["Action", "Single / double acting, linear"],
-      ["Enclosure", "Aluminium alloy, IP66, Ex d (flameproof)"],
-      ["Certification", "Explosion-proof, SIL, CuTR"],
-    ),
-    features: [
-      "Direct pneumatic signal input (3–15 psi)",
-      "Built-in position feedback transmitter",
-      "Flameproof (Ex d) enclosure",
-      "Low air consumption and stainless internals",
-      "Fail-safe operation on air supply failure",
-    ],
-  },
-  {
     slug: "ari-ari-predu",
     name: "ARI-PREDU",
     brand: "ARI Armaturen",
@@ -551,54 +405,6 @@ const catalogueProducts: Omit<
       "Wear-resistant seat and disc with precision guidance",
       "Optional soft-seal disc and metal / EPDM bellows",
       "Sizing per API 520",
-    ],
-  },
-  {
-    slug: "rotex-rtx-3-prime",
-    name: "RTX - 3 PRIME",
-    brand: "Rotex",
-    category: "Smart Positioners",
-    summary:
-      "A smart digital positioner with HART option, auto-calibration and diagnostics for precise valve control.",
-    industries: ["Petrochemical", "Power & Energy"],
-    specifications: specifications(
-      ["Type", "Smart (digital) valve positioner"],
-      ["Input signal", "4–20 mA (HART option)"],
-      ["Operation", "Servo, with LCD display & local buttons"],
-      ["Action", "Single / double acting, rotary or linear"],
-      ["Enclosure", "Aluminium alloy / SS, IP66"],
-      ["Certification", "Explosion-proof, intrinsically safe, ATEX/IECEx, SIL"],
-    ),
-    features: [
-      "Auto-calibration using on-board LCD and buttons",
-      "Digital diagnostics and alerts",
-      "Partial-stroke test capability",
-      "Low air consumption with no dead zone",
-      "Remote-mounting option",
-    ],
-  },
-  {
-    slug: "rotex-rtx-9-ultra",
-    name: "Rtx-9-ultra",
-    brand: "Rotex",
-    category: "Smart Positioners",
-    summary:
-      "A smart digital positioner with HART 7, valve diagnostics and partial-stroke testing.",
-    industries: ["Petrochemical", "Power & Energy"],
-    specifications: specifications(
-      ["Type", "Smart (digital) positioner, advanced diagnostics"],
-      ["Input signal", "4–20 mA / HART 7"],
-      ["Operation", "Servo, with LCD display & local buttons"],
-      ["Action", "Single / double acting, rotary or linear"],
-      ["Enclosure", "Aluminium alloy / SS, IP66"],
-      ["Certification", "Explosion-proof, intrinsically safe, ATEX/IECEx, SIL"],
-    ),
-    features: [
-      "Online and offline valve diagnostics",
-      "Partial-stroke testing (PST) for safety valves",
-      "Built-in pressure sensors",
-      "HART 7 communication",
-      "Natural-gas capability and remote mounting",
     ],
   },
   {
@@ -757,15 +563,13 @@ export const productCategories = [
   "Check Valves",
   "Control Valves",
   "Globe Valves",
-  "Positioners",
   "Pressure Reducing Valves",
   "Safety Valves",
-  "Smart Positioners",
   "Steam Traps",
   "Strainers",
 ];
 
-export const productBrands = ["ARI Armaturen", "Rotex"];
+export const productBrands = ["ARI Armaturen"];
 
 export function getProductBySlug(slug: string) {
   return products.find((product) => product.slug === slug);
