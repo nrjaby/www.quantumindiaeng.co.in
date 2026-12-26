@@ -21,12 +21,12 @@ const assemblyExamples = [
     ],
     images: [
       {
-        src: withPublicBasePath("/images/products/pneumatic-control-valve-cutaway.jpg"),
-        alt: "Illustrative cutaway of a pneumatic control valve",
+        src: withPublicBasePath("/images/assembly/control-valve-detail-qc.jpg"),
+        alt: "Control valve assembly and quality-check detail",
       },
       {
-        src: withPublicBasePath("/images/products/actuated-control-valve-cutaway.jpg"),
-        alt: "Illustrative cutaway of a control valve and actuator",
+        src: withPublicBasePath("/images/assembly/control-valve-pair-closeup.jpg"),
+        alt: "Close-up of assembled control valve equipment",
       },
     ],
     productSlugs: ["ari-ari-stevi-smart-440-441"],
@@ -44,17 +44,16 @@ const assemblyExamples = [
     ],
     images: [
       {
-        src: withPublicBasePath("/images/products/actuated-control-valves.jpg"),
-        alt: "Illustrative control valves with pneumatic actuators",
+        src: withPublicBasePath("/images/assembly/control-valve-batch-assembly.jpg"),
+        alt: "Batch of assembled control valve packages",
       },
       {
-        src: withPublicBasePath("/images/products/actuated-control-valve-cutaway.jpg"),
-        alt: "Illustrative control valve and actuator cutaway",
+        src: withPublicBasePath("/images/assembly/stevi448-ytc-positioner-assembly.jpg"),
+        alt: "Valve positioner assembly",
       },
     ],
     productSlugs: [
       "ari-ari-stevi-smart-450-451",
-      "rotex-rtx-1000-l-weather-proof",
     ],
   },
   {
@@ -70,12 +69,12 @@ const assemblyExamples = [
     ],
     images: [
       {
-        src: withPublicBasePath("/images/products/globe-valve-cutaway.jpg"),
-        alt: "Illustrative cutaway of a globe control valve",
+        src: withPublicBasePath("/images/assembly/stevi448-ytc-positioner-detail.jpg"),
+        alt: "Detail of assembled control valve positioner",
       },
       {
-        src: withPublicBasePath("/images/products/actuated-control-valves.jpg"),
-        alt: "Illustrative valve assemblies with pneumatic actuators",
+        src: withPublicBasePath("/images/assembly/control-valve-detail-qc.jpg"),
+        alt: "Control valve assembly quality-check detail",
       },
     ],
     productSlugs: ["ari-ari-stevi-vario-448-449"],
@@ -93,12 +92,12 @@ const assemblyExamples = [
     ],
     images: [
       {
-        src: withPublicBasePath("/images/products/steam-trap-cutaway.jpg"),
-        alt: "Illustrative cutaway of a ball-float steam trap",
+        src: withPublicBasePath("/images/assembly/trap-station-faba-cona-overview.jpg"),
+        alt: "Ball-float trap station overview",
       },
       {
-        src: withPublicBasePath("/images/products/y-strainer-cutaway.jpg"),
-        alt: "Illustrative cutaway of a Y-pattern strainer",
+        src: withPublicBasePath("/images/assembly/trap-station-faba-cona-detail.jpg"),
+        alt: "Steam trap station detail",
       },
     ],
     productSlugs: [
@@ -215,7 +214,7 @@ export function AssemblyExamples() {
                   />
                 </div>
                 <figcaption className="border-t border-steel-100 px-3 py-2 text-xs text-steel-500">
-                  Illustrative product image
+                  Assembly reference photograph
                 </figcaption>
               </figure>
             ))}

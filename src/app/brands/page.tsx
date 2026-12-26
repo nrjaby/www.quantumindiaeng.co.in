@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { LightPageHero } from "@/components/common/page-hero";
+import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import {
   getProductBrandHref,
   productBrands,
@@ -12,29 +12,40 @@ import { withPublicBasePath } from "@/lib/public-path";
 export const metadata: Metadata = {
   title: "Manufacturers",
   description:
-    "Explore ARI Armaturen and Rotex product ranges listed in the Quantum India Engineering catalogue.",
+    "Explore ARI Armaturen product ranges listed in the Quantum India Engineering catalogue.",
 };
 
 const brandDescriptions: Record<string, string> = {
   "ARI Armaturen":
     "Valve and steam-system equipment including control valves, steam traps, check valves, pressure reducing valves, safety valves and strainers.",
-  Rotex:
-    "Electro-pneumatic and smart valve positioners with options for linear and rotary actuators.",
 };
 
 export default function BrandsPage() {
   return (
     <main>
-      <LightPageHero
-        eyebrow="Manufacturer portfolio"
-        title="Product ranges from ARI Armaturen and Rotex."
-        description="Browse manufacturer products represented in our catalogue. Product availability, documentation, warranty and commercial arrangements are confirmed for each enquiry."
-        image={withPublicBasePath("/images/products/actuated-control-valves.jpg")}
-        imageAlt="Industrial valve and actuator assembly"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Manufacturers" }]}
-      />
+      <section className="bg-white">
+        <div className="page-gutter mx-auto max-w-[1440px] pt-7 sm:pt-8">
+          <nav aria-label="Breadcrumb" className="text-xs text-steel-500">
+            <ol className="flex items-center gap-2">
+              <li><Link href="/" className="hover:text-orange-600">Home</Link></li>
+              <li aria-hidden="true"><ChevronRight size={13} /></li>
+              <li aria-current="page" className="text-navy-950">Manufacturers</li>
+            </ol>
+          </nav>
+          <div className="max-w-3xl py-10 sm:py-12">
+            <span className="eyebrow">Manufacturer portfolio</span>
+            <h1 className="mt-4 text-[clamp(2.25rem,4vw,3.25rem)] font-extrabold leading-[1.12] tracking-[-0.045em] text-navy-950">
+              Product ranges from ARI Armaturen.
+            </h1>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-steel-700 sm:text-lg sm:leading-8">
+              Browse the manufacturer product range represented in our catalogue.
+              Availability and supporting documents are confirmed for each enquiry.
+            </p>
+          </div>
+        </div>
+      </section>
 
-      <section className="page-gutter py-12 sm:py-16">
+      <section className="page-gutter pb-14 pt-10 sm:pb-20 sm:pt-12">
         <div className="mx-auto max-w-[1440px]">
           <div className="mb-7 max-w-3xl">
             <span className="eyebrow">Brands in the catalogue</span>
@@ -48,7 +59,7 @@ export default function BrandsPage() {
             </p>
           </div>
 
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid gap-5 lg:grid-cols-[1.35fr_0.65fr]">
             {productBrands.map((brand) => {
               const brandProducts = products.filter(
                 (product) => product.brand === brand,
@@ -60,8 +71,18 @@ export default function BrandsPage() {
               return (
                 <article
                   key={brand}
-                  className="flex flex-col border border-steel-200 bg-white p-6 sm:p-8"
+                  className="flex flex-col rounded-lg border border-steel-200 bg-white p-6 sm:p-8"
                 >
+                  <div className="mb-6 flex h-20 items-center border-b border-steel-100 pb-5">
+                    <Image
+                      src={withPublicBasePath("/partners/ari-logo.svg")}
+                      alt="ARI Armaturen"
+                      width={220}
+                      height={70}
+                      sizes="220px"
+                      className="h-14 w-auto object-contain"
+                    />
+                  </div>
                   <p className="text-xs font-bold uppercase tracking-[0.12em] text-orange-600">
                     Manufacturer
                   </p>
@@ -125,6 +146,22 @@ export default function BrandsPage() {
                 </article>
               );
             })}
+            <article className="flex flex-col rounded-lg border border-dashed border-steel-300 bg-gradient-to-b from-navy-950/[0.03] to-white p-6 sm:p-8">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-orange-600">
+                Distributor certificate
+              </p>
+              <div className="mt-5 flex min-h-[220px] items-center justify-center border border-steel-200 bg-paper px-6 text-center">
+                <div>
+                  <h3 className="text-lg font-bold text-navy-950">Certificate to be provided</h3>
+                  <p className="mt-2 text-sm leading-6 text-steel-500">
+                    Approved distributor certificate placeholder.
+                  </p>
+                </div>
+              </div>
+              <p className="mt-5 text-xs leading-5 text-steel-500">
+                No authorization or certificate claim is displayed until approved documentation is supplied.
+              </p>
+            </article>
           </div>
 
           <p className="mt-6 text-xs leading-5 text-steel-500">

@@ -15,6 +15,7 @@ export type FeaturedProduct = {
   name: string;
   category: string;
   image: string;
+  imageAlt?: string;
   href: string;
   brand?: string;
   summary?: string;
